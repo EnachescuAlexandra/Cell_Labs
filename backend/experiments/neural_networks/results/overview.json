@@ -1,0 +1,111 @@
+{
+  "independent_trajectories": 288,
+  "trajectory_horizon_rows": 864,
+  "unique_initials_with_automaton": 288,
+  "duplicates": [],
+  "identical_numeric_initials_across_automata": [],
+  "initially_empty": 0,
+  "initially_fixed": 0,
+  "generation_export_seconds": 16.712936900148634,
+  "archive_storage_bytes": 7540072,
+  "replay_verified_histories": 16,
+  "exploratory_baselines": [
+    {
+      "report": "primary",
+      "automaton": "life",
+      "horizon": 5,
+      "test_count": 11,
+      "majority_test_correct": 8,
+      "density_lookup_test_correct": 9
+    },
+    {
+      "report": "primary",
+      "automaton": "life",
+      "horizon": 10,
+      "test_count": 11,
+      "majority_test_correct": 8,
+      "density_lookup_test_correct": 9
+    },
+    {
+      "report": "primary",
+      "automaton": "life",
+      "horizon": 20,
+      "test_count": 11,
+      "majority_test_correct": 8,
+      "density_lookup_test_correct": 9
+    },
+    {
+      "report": "primary",
+      "automaton": "crystal",
+      "horizon": 5,
+      "test_count": 11,
+      "majority_test_correct": 9,
+      "density_lookup_test_correct": 10
+    },
+    {
+      "report": "primary",
+      "automaton": "crystal",
+      "horizon": 10,
+      "test_count": 11,
+      "majority_test_correct": 10,
+      "density_lookup_test_correct": 10
+    },
+    {
+      "report": "primary",
+      "automaton": "crystal",
+      "horizon": 20,
+      "test_count": 11,
+      "majority_test_correct": 11,
+      "density_lookup_test_correct": 11
+    },
+    {
+      "report": "brain",
+      "automaton": "brain",
+      "horizon": 5,
+      "test_count": 9,
+      "majority_test_correct": 9,
+      "density_lookup_test_correct": 9
+    },
+    {
+      "report": "brain",
+      "automaton": "brain",
+      "horizon": 10,
+      "test_count": 9,
+      "majority_test_correct": 9,
+      "density_lookup_test_correct": 9
+    },
+    {
+      "report": "brain",
+      "automaton": "brain",
+      "horizon": 20,
+      "test_count": 9,
+      "majority_test_correct": 7,
+      "density_lookup_test_correct": 7
+    },
+    {
+      "report": "brain_sparse",
+      "automaton": "brain",
+      "horizon": 5,
+      "test_count": 9,
+      "majority_test_correct": 6,
+      "density_lookup_test_correct": 6
+    },
+    {
+      "report": "brain_sparse",
+      "automaton": "brain",
+      "horizon": 10,
+      "test_count": 9,
+      "majority_test_correct": 3,
+      "density_lookup_test_correct": 6
+    },
+    {
+      "report": "brain_sparse",
+      "automaton": "brain",
+      "horizon": 20,
+      "test_count": 9,
+      "majority_test_correct": 4,
+      "density_lookup_test_correct": 5
+    }
+  ],
+  "note": "Baselines fitted on pilot train split only; pilot test results guide experiment design and are not final held-out estimates. Density lookup uses requested generation probability; final baseline must use observed initial state proportions."
+}

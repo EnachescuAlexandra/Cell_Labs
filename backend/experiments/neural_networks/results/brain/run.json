@@ -1,0 +1,109 @@
+{
+  "target": "fixed_point_exists_t_0_through_N_inclusive_v1",
+  "horizons": [
+    5,
+    10,
+    20
+  ],
+  "shape": [
+    20,
+    20
+  ],
+  "steps": 21,
+  "command": [
+    "C:\\Users\\crist\\Projects\\Cell_Labs\\backend\\p2\\pilot.py",
+    "--automata",
+    "brain",
+    "--output",
+    "p2/output/brain",
+    "--report",
+    "p2/results/brain"
+  ],
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "simulator_revision": "88447e068e0f051ff8314588bec35d4cd9c7d970",
+  "note": "Working tree may contain uncommitted P2 changes; P1/engine unchanged.",
+  "exports": [
+    {
+      "source": "brain_q0.1",
+      "seed": 20263215,
+      "trajectories": 24,
+      "generation_and_export_seconds": 1.362308900046628,
+      "load_verify_seconds": 0.07322780002141371,
+      "storage_bytes": {
+        "dataset.npz": 212826,
+        "metadata.json": 3361,
+        "test.npz": 52426,
+        "train.npz": 292330,
+        "val.npz": 69562
+      },
+      "total_storage_bytes": 630505,
+      "frame_bytes": 211200,
+      "archive_sha256": "f2fb89f6c2e1b33e5c3c27ea518869a0b6d714764bcf21b550bbd7951bf9ccb0",
+      "split_counts": {
+        "train": 17,
+        "validation": 4,
+        "test": 3
+      },
+      "replay_verified_trajectory_ids": [
+        0,
+        23
+      ]
+    },
+    {
+      "source": "brain_q0.3",
+      "seed": 20263235,
+      "trajectories": 24,
+      "generation_and_export_seconds": 1.8406640000175685,
+      "load_verify_seconds": 0.07237650000024587,
+      "storage_bytes": {
+        "dataset.npz": 212826,
+        "metadata.json": 3363,
+        "test.npz": 52426,
+        "train.npz": 292330,
+        "val.npz": 69562
+      },
+      "total_storage_bytes": 630507,
+      "frame_bytes": 211200,
+      "archive_sha256": "2ad53639a5d451ed836e7a6d0813f6b61f4240c273bf332a752090359b352c3f",
+      "split_counts": {
+        "train": 17,
+        "validation": 4,
+        "test": 3
+      },
+      "replay_verified_trajectory_ids": [
+        0,
+        23
+      ]
+    },
+    {
+      "source": "brain_q0.6",
+      "seed": 20263265,
+      "trajectories": 24,
+      "generation_and_export_seconds": 1.778699400019832,
+      "load_verify_seconds": 0.08701799996197224,
+      "storage_bytes": {
+        "dataset.npz": 212826,
+        "metadata.json": 3362,
+        "test.npz": 52426,
+        "train.npz": 292330,
+        "val.npz": 69562
+      },
+      "total_storage_bytes": 630506,
+      "frame_bytes": 211200,
+      "archive_sha256": "2674433d39d5e853bac5188e61efac2c944509c8b42483ccaaa3e70501d617f5",
+      "split_counts": {
+        "train": 17,
+        "validation": 4,
+        "test": 3
+      },
+      "replay_verified_trajectory_ids": [
+        0,
+        23
+      ]
+    }
+  ],
+  "duplicate_initials_within_automaton": [],
+  "independent_trajectory_count": 72
+}

@@ -1,0 +1,77 @@
+{
+  "target": "fixed_point_exists_t_0_through_N_inclusive_v1",
+  "horizons": [
+    5,
+    10,
+    20
+  ],
+  "shape": [
+    20,
+    20
+  ],
+  "steps": 21,
+  "command": [
+    "C:\\Users\\crist\\Projects\\Cell_Labs\\backend\\p2\\pilot.py"
+  ],
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "simulator_revision": "88447e068e0f051ff8314588bec35d4cd9c7d970",
+  "note": "Working tree may contain uncommitted P2 changes; P1/engine unchanged.",
+  "exports": [
+    {
+      "source": "life_mixed",
+      "seed": 20261205,
+      "trajectories": 72,
+      "generation_and_export_seconds": 4.335665100021288,
+      "load_verify_seconds": 0.12475489999633282,
+      "storage_bytes": {
+        "dataset.npz": 635994,
+        "metadata.json": 5880,
+        "test.npz": 189514,
+        "train.npz": 857818,
+        "val.npz": 189514
+      },
+      "total_storage_bytes": 1878720,
+      "frame_bytes": 633600,
+      "archive_sha256": "8006142a03c4da1a2ed3173b8ea7f609fcbc2823508fce8af10825756295dc2b",
+      "split_counts": {
+        "train": 50,
+        "validation": 11,
+        "test": 11
+      },
+      "replay_verified_trajectory_ids": [
+        0,
+        71
+      ]
+    },
+    {
+      "source": "crystal_mixed",
+      "seed": 20262205,
+      "trajectories": 72,
+      "generation_and_export_seconds": 3.101018599991221,
+      "load_verify_seconds": 0.12637399998493493,
+      "storage_bytes": {
+        "dataset.npz": 635994,
+        "metadata.json": 5470,
+        "test.npz": 189514,
+        "train.npz": 857818,
+        "val.npz": 189514
+      },
+      "total_storage_bytes": 1878310,
+      "frame_bytes": 633600,
+      "archive_sha256": "da9371dcd9b106ac1cd98b7527c0d5f6b59175e1019a3f7aa7766850060f4cfb",
+      "split_counts": {
+        "train": 50,
+        "validation": 11,
+        "test": 11
+      },
+      "replay_verified_trajectory_ids": [
+        0,
+        71
+      ]
+    }
+  ],
+  "duplicate_initials_within_automaton": [],
+  "independent_trajectory_count": 144
+}

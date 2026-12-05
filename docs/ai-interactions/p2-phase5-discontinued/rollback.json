@@ -1,0 +1,59 @@
+{
+  "reason": "Phase5 intentionally discontinued at user request; Phase4 is the final Deliverable3 functional scope.",
+  "generator": "Stopped running exec session 58625 with Ctrl+C; tool reported exit_code 1.",
+  "removed_files": [
+    {
+      "path": "backend/app/ml/horizon_models.py",
+      "bytes": 5786,
+      "sha256": "e66393f3cabb8969a272ddc336a1e9f9f8c10619e05deb03d02e938a442bedb9"
+    },
+    {
+      "path": "backend/p2/phase5_data.py",
+      "bytes": 6200,
+      "sha256": "fb58458b70015083ebb9d636f6fc03353625aa50d49582e643e3963e3e7c40eb"
+    },
+    {
+      "path": "backend/p2/phase5_experiment.py",
+      "bytes": 15909,
+      "sha256": "2e2fedf7d62aaa8d1b9a96e7e3c6b6d60e17820c64d8c7f16247921360f6372f"
+    },
+    {
+      "path": "backend/p2/phase5_protocol.json",
+      "bytes": 1497,
+      "sha256": "d403452b5ff33b2075f9ab934fa91863068c1288c8306f89fd097c10a8da6607"
+    },
+    {
+      "path": "backend/app/ml/__pycache__/horizon_models.cpython-314.pyc",
+      "bytes": 11690,
+      "sha256": "bd2b6f2a28dd8b276ab78a7978de4806339e56cffef80b0564b4a6daeef360a6"
+    },
+    {
+      "path": "backend/p2/__pycache__/phase5_data.cpython-314.pyc",
+      "bytes": 11227,
+      "sha256": "611719652b7e663073c3b400607d3289b55eb97bd2fb870886180ac63c04f3b3"
+    },
+    {
+      "path": "backend/p2/__pycache__/phase5_experiment.cpython-314.pyc",
+      "bytes": 32771,
+      "sha256": "c47336f230a2b5729a8d24aa98c2c7f25336a0673cd9af1cbfb3ead6ff506515"
+    },
+    {
+      "path": "backend/p2/results/phase5/protocol.json",
+      "bytes": 1497,
+      "sha256": "d403452b5ff33b2075f9ab934fa91863068c1288c8306f89fd097c10a8da6607"
+    },
+    {
+      "path": "backend/p2/results/phase5/preserved_artifacts.json",
+      "bytes": 46691,
+      "sha256": "499ff7428537a3f753105d9c298f365a2a3ef50954cd6a9af80da13ab06c98b4"
+    }
+  ],
+  "preserved_artifact_count": 336,
+  "changed_prior_artifacts": [],
+  "phase1_to_4_source_files_modified_during_phase5": [],
+  "phase5_trained_checkpoints": 0,
+  "phase5_completed_dataset_exports_remaining": 0,
+  "no_git_reset_or_clean": true,
+  "no_commit_or_push": true,
+  "selected_checkpoint_sha256": "b1352f0e2949302bee58a9afa9b759774b30522ef112894086bf7552e55967a4"
+}

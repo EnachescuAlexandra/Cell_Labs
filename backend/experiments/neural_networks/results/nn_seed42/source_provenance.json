@@ -1,0 +1,20 @@
+{
+  "source_sha256": {
+    "app/ml/__init__.py": "b18eb12c205ad7a934a2a2820325d5395f9cafeb7e9da8d029e40ccb5e356e59",
+    "app/ml/baselines.py": "df4bfdc3c58ae707b089b7035fae87430925e4f08f957f3cee997829d124b83f",
+    "app/ml/contract.py": "920e6920021e6516d0f86b5e2207bb6034d45c5c197c5fedb657385a50e65fd5",
+    "app/ml/data.py": "025793f6edeb3c1df66bb8c77070920d3b610ed39d0859b620229c83b86a86dd",
+    "app/ml/encoding.py": "9f8bf30e204face57165a32313513adb5bc864baeb9d742213f0a3692e47efbf",
+    "app/ml/evaluate.py": "61a9b3cc9f6e53294a8680803971979177b9cce44a9aad38256b07fd2650d6ff",
+    "app/ml/metrics.py": "7ebaa28a129a27c9410eaac10bf443dd70e971afd4a07d47574317420a7f32c1",
+    "app/ml/model.py": "4d93f3ebe413176075cfcb5110c48a629a4a2ff8e3bd253b237eb672cc7ec516",
+    "app/ml/predict.py": "613996764a8d5aacbbd897903a8b21e00ee08e781c6000acd8112739d9b58686",
+    "app/ml/preprocessing.py": "a3ea1f9472eebd04d6459bf93ec8b36da376eb83f90bc648cfdae5eec593e672",
+    "app/ml/train.py": "78c62fb79018bb4b834344e76b752c6592d21e09ea62524eb6612f8e591fa88d",
+    "p2/build_dataset.py": "18c2e42684337ba416f7bed5dcce46cf918b9e7bc2ad627532ab9bfb2631295c",
+    "p2/demo.py": "cfa31f6937da7428556c6d44ff011d66e881acff8a807e65d11cc058416f8460",
+    "p2/plot_learning.py": "451f5d53d75676e36f55e0a89c1f8241aed3ee7d2dba29007eedc29d3ebe3946",
+    "tests/test_ml_experiment.py": "19b85ce4d851ef8470e6478d4f6081ab942aa0f21a8d6bd82de2bf997aa19bd4"
+  },
+  "note": "Uncommitted P2 source snapshot; simulator revision and source archive hashes are recorded separately."
+}

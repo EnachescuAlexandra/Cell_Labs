@@ -1,0 +1,5 @@
+{
+  "selection_sha256": "0335666c1c5212340d39a069c8030eaedffdfd7d9a132edae502c9ce3516d357",
+  "reference_protocol_sha256": "1b8b1940d1474f8923957c11d50c010e11fd340beb940c665532bf0db76c4e0e",
+  "note": "Written before any model prediction on either held-out cohort"
+}

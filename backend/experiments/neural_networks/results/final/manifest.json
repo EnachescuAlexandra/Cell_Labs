@@ -1,0 +1,220 @@
+{
+  "version": "celllab.p2.final.v1",
+  "target": "fixed_point_exists_t_0_through_N_inclusive_v1",
+  "horizon": 20,
+  "shape": [
+    20,
+    20
+  ],
+  "sources": [
+    {
+      "directory": "life_q0.05",
+      "automaton": "life",
+      "density": 0.05,
+      "master_seed": 20300101,
+      "archive_sha256": "5e5209b21915aa217a835159d1cd3042fff4d50e1f35ca4086642d27cf343375",
+      "definition": {
+        "name": "Game of Life",
+        "width": 20,
+        "height": 20,
+        "states": [
+          "DEAD",
+          "ALIVE"
+        ],
+        "neighborhood": "moore",
+        "boundary": "fixed",
+        "default": "keep",
+        "rules": [
+          {
+            "from": "DEAD",
+            "to": "ALIVE",
+            "conditions": [
+              {
+                "state": "ALIVE",
+                "operator": "==",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "from": "ALIVE",
+            "to": "DEAD",
+            "conditions": [
+              {
+                "state": "ALIVE",
+                "operator": "<",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "from": "ALIVE",
+            "to": "DEAD",
+            "conditions": [
+              {
+                "state": "ALIVE",
+                "operator": ">",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "generation_export_seconds": 14.081621599965729,
+      "storage_bytes": 7807025
+    },
+    {
+      "directory": "life_q0.1",
+      "automaton": "life",
+      "density": 0.1,
+      "master_seed": 20300102,
+      "archive_sha256": "2d468f05991f684e405501df5e97bdae9dbc4f98b440e6b67692d485318c20d9",
+      "definition": {
+        "name": "Game of Life",
+        "width": 20,
+        "height": 20,
+        "states": [
+          "DEAD",
+          "ALIVE"
+        ],
+        "neighborhood": "moore",
+        "boundary": "fixed",
+        "default": "keep",
+        "rules": [
+          {
+            "from": "DEAD",
+            "to": "ALIVE",
+            "conditions": [
+              {
+                "state": "ALIVE",
+                "operator": "==",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "from": "ALIVE",
+            "to": "DEAD",
+            "conditions": [
+              {
+                "state": "ALIVE",
+                "operator": "<",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "from": "ALIVE",
+            "to": "DEAD",
+            "conditions": [
+              {
+                "state": "ALIVE",
+                "operator": ">",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "generation_export_seconds": 14.286562599998433,
+      "storage_bytes": 7807017
+    },
+    {
+      "directory": "brain_q0.05",
+      "automaton": "brain",
+      "density": 0.05,
+      "master_seed": 20300201,
+      "archive_sha256": "25968809a45c2d5afb87a9b6ab1d25dc5f5d516a8fa9fc70f2207e3ffbacfe7f",
+      "definition": {
+        "name": "Brian's Brain",
+        "width": 20,
+        "height": 20,
+        "states": [
+          "OFF",
+          "FIRING",
+          "DYING"
+        ],
+        "neighborhood": "moore",
+        "boundary": "fixed",
+        "default": "keep",
+        "rules": [
+          {
+            "from": "FIRING",
+            "to": "DYING",
+            "conditions": []
+          },
+          {
+            "from": "DYING",
+            "to": "OFF",
+            "conditions": []
+          },
+          {
+            "from": "OFF",
+            "to": "FIRING",
+            "conditions": [
+              {
+                "state": "FIRING",
+                "operator": "==",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "generation_export_seconds": 14.080338199972175,
+      "storage_bytes": 7806805
+    },
+    {
+      "directory": "brain_q0.1",
+      "automaton": "brain",
+      "density": 0.1,
+      "master_seed": 20300202,
+      "archive_sha256": "2d49008fa37a8b4c91117829d6e91dbdbb3d13c6a54d80cb612ccd9deee1b8c4",
+      "definition": {
+        "name": "Brian's Brain",
+        "width": 20,
+        "height": 20,
+        "states": [
+          "OFF",
+          "FIRING",
+          "DYING"
+        ],
+        "neighborhood": "moore",
+        "boundary": "fixed",
+        "default": "keep",
+        "rules": [
+          {
+            "from": "FIRING",
+            "to": "DYING",
+            "conditions": []
+          },
+          {
+            "from": "DYING",
+            "to": "OFF",
+            "conditions": []
+          },
+          {
+            "from": "OFF",
+            "to": "FIRING",
+            "conditions": [
+              {
+                "state": "FIRING",
+                "operator": "==",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "generation_export_seconds": 14.174439900030848,
+      "storage_bytes": 7806799
+    }
+  ],
+  "count": 1200,
+  "duplicates_within_final": 0,
+  "duplicates_against_pilot": 0,
+  "pilot_unique_initials_checked": 288,
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "simulator_revision": "88447e068e0f051ff8314588bec35d4cd9c7d970"
+}

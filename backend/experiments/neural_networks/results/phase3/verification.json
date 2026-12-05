@@ -1,0 +1,36 @@
+{
+  "verified_trajectory_labels_seeds_splits": 5400,
+  "unique_numeric_initials": 5400,
+  "unique_d4_initials": 5400,
+  "historical_artifacts_preserved": 32,
+  "historical_grids_checked": 1488,
+  "replayed_histories": [
+    "development:life_q0.05:0",
+    "development:life_q0.05:1199",
+    "development:life_q0.1:0",
+    "development:life_q0.1:1199",
+    "development:brain_q0.05:0",
+    "development:brain_q0.05:1199",
+    "development:brain_q0.1:0",
+    "development:brain_q0.1:1199",
+    "confirmatory:life_q0.05:0",
+    "confirmatory:life_q0.05:149",
+    "confirmatory:life_q0.1:0",
+    "confirmatory:life_q0.1:149",
+    "confirmatory:brain_q0.05:0",
+    "confirmatory:brain_q0.05:149",
+    "confirmatory:brain_q0.1:0",
+    "confirmatory:brain_q0.1:149"
+  ],
+  "selected_checkpoint_inference_offline_imports_blocked": true,
+  "selected_service_result": {
+    "label": 0,
+    "probability": 0.42216530442237854,
+    "automaton": "brain",
+    "horizon": 20,
+    "compatible": true,
+    "model_version": "celllab.p2.nn.v3",
+    "threshold": 0.6,
+    "calibrated": false
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "old": "backend/p1/fixtures.py",
+    "new": "backend/experiments/dataset_generation/fixtures.py"
+  },
+  {
+    "old": "backend/p1/README.md",
+    "new": "backend/experiments/dataset_generation/README.md"
+  },
+  {
+    "old": "backend/p2/build_dataset.py",
+    "new": "backend/experiments/neural_networks/build_dataset.py"
+  },
+  {
+    "old": "backend/p2/demo.py",
+    "new": "backend/experiments/neural_networks/demo.py"
+  },
+  {
+    "old": "backend/p2/gui_examples.py",
+    "new": "backend/experiments/neural_networks/gui_examples.py"
+  },
+  {
+    "old": "backend/p2/install_model.py",
+    "new": "backend/experiments/neural_networks/install_model.py"
+  },
+  {
+    "old": "backend/p2/phase3_data.py",
+    "new": "backend/experiments/neural_networks/phase3_data.py"
+  },
+  {
+    "old": "backend/p2/phase3_evaluate.py",
+    "new": "backend/experiments/neural_networks/phase3_evaluate.py"
+  },
+  {
+    "old": "backend/p2/phase3_report.py",
+    "new": "backend/experiments/neural_networks/phase3_report.py"
+  },
+  {
+    "old": "backend/p2/phase3_train.py",
+    "new": "backend/experiments/neural_networks/phase3_train.py"
+  },
+  {
+    "old": "backend/p2/phase3_verify.py",
+    "new": "backend/experiments/neural_networks/phase3_verify.py"
+  },
+  {
+    "old": "backend/p2/pilot.py",
+    "new": "backend/experiments/neural_networks/pilot.py"
+  },
+  {
+    "old": "backend/p2/plot_learning.py",
+    "new": "backend/experiments/neural_networks/plot_learning.py"
+  },
+  {
+    "old": "backend/p2/README.md",
+    "new": "backend/experiments/neural_networks/README.md"
+  },
+  {
+    "old": "backend/p2/requirements.txt",
+    "new": "backend/experiments/neural_networks/requirements.txt"
+  },
+  {
+    "old": "backend/app/api/ml.py",
+    "new": "backend/app/api/ml.py"
+  },
+  {
+    "old": "backend/app/ml/evaluate.py",
+    "new": "backend/app/ml/evaluate.py"
+  },
+  {
+    "old": "backend/app/ml/presentation.py",
+    "new": "backend/app/ml/presentation.py"
+  },
+  {
+    "old": "backend/app/ml/train.py",
+    "new": "backend/app/ml/train.py"
+  },
+  {
+    "old": "backend/tests/test_ml_phase3.py",
+    "new": "backend/tests/test_ml_phase3.py"
+  },
+  {
+    "old": "backend/tests/test_ml_preprocessing.py",
+    "new": "backend/tests/test_ml_preprocessing.py"
+  },
+  {
+    "old": "backend/tests/test_p1_datasets.py",
+    "new": "backend/tests/test_p1_datasets.py"
+  },
+  {
+    "old": "backend/tests/test_p1_l11.py",
+    "new": "backend/tests/test_p1_l11.py"
+  },
+  {
+    "old": "frontend/src/ml/NeuralNetwork.test.tsx",
+    "new": "frontend/src/ml/NeuralNetwork.test.tsx"
+  },
+  {
+    "old": "docs/AI_Interactions.md",
+    "new": "docs/AI_Interactions.md"
+  },
+  {
+    "old": "docs/WEB_INTERFACE.md",
+    "new": "docs/WEB_INTERFACE.md"
+  },
+  {
+    "old": ".gitignore",
+    "new": ".gitignore"
+  },
+  {
+    "old": "README.md",
+    "new": "README.md"
+  }
+]

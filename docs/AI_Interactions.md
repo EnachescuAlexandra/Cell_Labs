@@ -1,5 +1,222 @@
 # AI interaction index and provenance
 
+## Codex P2 Phase 3 — 2026-12-05
+
+Factual summary, not a complete conversation export. Owner: P2 contributor (name
+not supplied). The user's attached task was copied byte-for-byte to
+[p2-phase3-user-request.md](ai-interactions/p2-phase3-user-request.md). It is an
+original request capture; assistant/tool exchanges and the full client export
+remain unavailable. Prior history below is preserved.
+
+Continued on `feature/nn-experiment` with Phase 1/2 changes already uncommitted.
+Read the current implementation, curves, checkpoints and results before editing.
+Recorded hashes of 32 prior result/config/checkpoint artifacts and verified all
+remain byte-identical. Phase 2's original model remains available. No commits,
+pushes, P1/P3/P4/engine/FastAPI/React changes or new dependencies were made.
+
+Before new model outcomes, froze the four-candidate, three-seed protocol: original
+CNN; compact regularized CNN; CNN plus observed initial-state proportions; compact
+MLP. Seeds 42/123/2026, CPU/two threads, Adam for original and AdamW/decay .001
+for others, dropout .2 for compact/hybrid/MLP, standard BCE, batch 64, learning
+rate .001, maximum 60 epochs/patience 12. Checkpoint selection uses minimum
+validation BCE; one threshold per architecture maximizes mean validation macro
+F1 across seeds on a fixed grid. Architecture ties prefer fewer parameters then
+name; deployment seed is fixed at 42. A validation-only spatial shuffle diagnostic
+was predeclared. Reference Phase 2 evaluation on the same fresh inputs was frozen
+separately before held-out predictions. Test outcomes were not used for selection.
+
+Generated 4,800 fresh P1-compatible development histories (3,360/720/720 native
+splits) plus 600 independent confirmatory-only histories, 20x20, G0-G21, original
+N=20 inclusive fixed-point labels. Each automaton/density group has 1,200+150
+histories at .05/.10; distributions were reported before training. Generator/export
+cost 299.864 s and 140,460,411 bytes. All 5,400 labels/seeds/splits/counts were
+verified, with no exact or square-grid D4 duplicates internally or against 1,488
+earlier grids. Sixteen sample histories were replayed and matched. Native train/
+validation labels inside confirmatory archives are provenance only: all 600 are
+evaluation-only, and the loader requires explicit confirmatory-role opt-in.
+
+Extended reusable P2 trainer, loader, metrics and inference compatibly, adding
+architecture/selection/service/results modules and versioned metadata. Parameter
+counts: original 56,545; compact 10,401; hybrid 10,497; MLP 39,041. All features
+derive solely from G0 and identity, with training-only proportion normalization.
+No P1 codecs or simulator algorithms were duplicated; sparse storage versus dense
+NN tensor computation is explicitly explained. No external AI runtime calls.
+
+All 12 runs completed. Mean validation macro F1: original .709521; compact .709155;
+hybrid .717279; MLP .685254. The selected model is hybrid, seed 42, threshold .60.
+Selection/checkpoint hashes were frozen before the one-shot held-out evaluation.
+Recorded total training-loop time was 572.096 s; some tests ran concurrently.
+Mean confirmatory macro F1 across seeds: original .688923, compact .707380,
+hybrid .695832, MLP .660812. The compact model's higher confirmatory result did
+not override validation selection. The strongest validation-selected baseline
+(proportions, threshold .65) has confirmatory macro F1 .684945/accuracy .690000.
+
+Selected hybrid seed 42: confirmatory accuracy .695000, precision .809836, recall
+.663978, binary F1 .729690, macro F1 .689893, balanced accuracy .704796, confusion
+[[170,58],[125,247]], support 228 negative/372 positive. Paired stratified bootstrap
+macro-F1-difference interval versus the proportion baseline: [-.022266,.030691],
+so no reliable spatial advantage is established. Brain .10 recall is only 3/63.
+Hybrid validation macro F1 declines from .717279 to .673682 after correspondence-
+breaking cell shuffling; this is a diagnostic against original labels, not ground
+truth for counterfactual grids. The same fresh confirmatory cohort gives the
+preserved Phase 2 checkpoint accuracy .698333/macro F1 .674295; expanded original
+CNN seed 42 at fixed .5 gives .721667/.704403. Distinct random training cohorts
+still preclude an isolated causal sample-size claim. Negative findings preserved.
+
+Prepared simulator-free `PredictionService` and read-only saved dashboard payload,
+without web integration. Metadata records definitions/hashes/maps, shape, horizon,
+architecture/count, normalization, seed, threshold, provenance, software and
+evaluation. Selected model reload and direct CLI/demo succeeded: old Brain demo
+ID 70 predicted 0 with probability .422165, saved-history truth 0. Fresh-process
+verification actively blocked engine/dataset/offline imports while loading and
+predicting with the actual selected checkpoint. Unsupported horizon was rejected.
+Probabilities remain explicitly uncalibrated model estimates.
+
+Checks executed: 24 legacy ML tests passed in 26.78 s; 11 new Phase 3 cases passed
+in 30.02 s; combined ML **35 passed in 34.88 s**; P1 dataset/representation
+**86 passed in 9.48 s**; full backend **228 passed in 48.77 s**, then **228 passed
+in 48.39 s** after the explicit confirmatory-role guard. No test failures. Dependency
+check: no broken requirements. Git whitespace check passed. A nonessential CIM
+CPU-brand query returned Access denied; available processor identifier/logical
+CPU count were recorded instead. This caused no experiment blocker or escalation.
+
+Reports, per-seed/subgroup metrics, timings, measured curves, environment, protocol
+hashes, source snapshots, dashboard payload and verification evidence are under
+`backend/p2/results/phase3/`. Raw archives and weights remain locally ignored by
+Git. Selected checkpoint: `backend/p2/runs/phase3/selected/model.pt`. Full commands
+and interpretation are in the [P2 README](../backend/p2/README.md) and
+[Phase 3 report](../backend/p2/results/phase3/REPORT.md). No 9,600-history expansion,
+test-informed retuning, RL, additional automata/questions or GUI work was performed.
+
+Final reproducibility usability addition: `CELLLAB_P2_RUN=phase3-reproduction`
+selects separate raw/report/weight directories without replacing the original
+experiment. Path validation and historical-data resolution were smoke-tested;
+the added regression case passed in a targeted **12 passed / 23.17 s** run.
+After this addition the final complete backend suite passed **229 tests in
+59.07 s**, including all 36 current ML cases. Earlier test counts above remain
+historical executed checks. No extra held-out evaluation or model tuning was
+performed. Final source hashes and checks are saved separately, preserving
+earlier experimental snapshots. The selected model is 51,621 bytes and still
+has SHA-256 `b1352f0e2949302bee58a9afa9b759774b30522ef112894086bf7552e55967a4`.
+
+## Codex P2 Phase 2 — 2026-12-05
+
+Factual session summary, not a verbatim transcript. Owner: P2 contributor (name
+not supplied). The [captured Phase 2 request](ai-interactions/p2-phase2-user-request.md)
+preserves the task text. Full client conversation/tool exports remain unavailable;
+this partial record does not claim complete AI-history preservation.
+
+Continued on `feature/nn-experiment`, preserving the uncommitted Phase 1 work.
+The user authorized the complete initial-condition NN experiment, dependencies,
+fresh data, baseline evaluation and demos, without commits/pushes or unrelated
+P1/P3/P4/API/frontend edits. No AGENTS.md was found. P1/engine and other excluded
+modules were not modified. Phase 1 preprocessing is reused unchanged.
+
+Generated 1,200 fresh 20x20 P1 histories through G21: 300 per automaton/density
+for Life and Brian's Brain at requested nonzero probabilities .05/.10. Fresh
+master seeds 20300101/20300102/20300201/20300202 and source hashes are in the
+final manifest. P1 splits total 840/180/180. All labels, seeds, splits and grouped
+counts were checked against loaded data; no exact numeric duplicates within the
+final cohort or against 288 pilot grids. Eight histories were replayed and matched.
+Generation/export cost 56.623 s and 31,227,646 bytes. Life .05 imbalance (test
+44 positives, one negative) was reported before training and retained.
+
+Added isolated ML contract, encoding, data adapter, CNN, training, metrics,
+training-only baselines, evaluation and simulator-free prediction modules. Model:
+three state channels, two convolution/ReLU/pooling blocks, identity-conditioned
+dense classifier, one logit, 56,545 parameters. N=20 is fixed in metadata; full
+definitions/state maps/hashes are validated for inference compatibility.
+
+Installed PyTorch 2.15.0+cpu in the existing .venv using the official CPU index.
+The first sandboxed network attempt failed with WinError 10013; approved retry
+succeeded. Optional Matplotlib 3.11.2 was installed only for the measured learning
+curve figure. P1 requirements remain unchanged; P2 requirements are separate.
+`pip check` reported no broken requirements. Download caches stay under ignored
+P2 output. The report links official PyTorch installation documentation.
+
+Fixed training configuration: seed 42, Adam .001, batch 64, at most 60 epochs,
+patience 12, CPU/two threads, deterministic algorithms, unweighted BCE logits.
+No test-based model or threshold selection. Training completed 24 epochs in
+9.516 s and selected epoch 12 by validation BCE .550097. Full same-configuration
+replay reproduced every recorded epoch loss, best epoch, weight tensor and the
+checkpoint SHA-256. Replay is a reproducibility check, not a second tuned model.
+
+Held-out 180-example results: CNN accuracy .716667, precision .808696, recall
+.762295, F1 .784810, confusion [[36,22],[29,93]]. Majority and identity-only
+baselines accuracy .677778/F1 .807947. Initial-state-proportion logistic baseline
+accuracy .761111/F1 .833977. Baselines use training labels only and the proportion
+model uses observed G0 fractions, not requested densities. CNN Life accuracy
+.811111 and Brain .622222; Brain .10 recall is only .090909. The CNN does not
+outperform the strongest baseline. No difficult examples were removed. All
+predictions, subgroup metrics, curves, configurations and environment versions
+are preserved in P2 results; local raw data/weights are ignored by Git.
+
+Verification: new/Phase 1 ML tests **24 passed in 31.26 s**; full backend suite
+**217 passed in 36.07 s**, no failures. Tests cover encoding, gradients, training
+reproducibility/validation selection, checkpoint compatibility, rule/map rejection,
+baseline label independence, metric ordering, and fresh-process inference that
+actively blocks engine/archive/offline preprocessing imports. Default Brain demo
+ID 70 predicted 0 with probability .446478 and saved-history truth 0; explicit
+Life ID 210 predicted 1 with .885022 and truth 0, demonstrating a real error.
+Direct JSON-only prediction also ran successfully. Ground-truth verification is
+separate from inference. `git diff --check` passed, and no excluded source paths
+were changed. Exact commands/results and limitations are in the
+[P2 README](../backend/p2/README.md). No commit, push or GUI integration occurred.
+
+Remaining scientific limitations: single-seed performance, class imbalance,
+overfitting, weak Brain recall, uncalibrated probabilities, no confirmed benefit
+over simple state statistics, and no unseen-rule/horizon/grid generalization.
+No execution blocker or required P1 code change remains. Complete original AI
+conversation exports still need archiving when the client provides them.
+
+## Codex P2 Phase 1 — 2026-12-05
+
+Factual session summary, not a verbatim transcript. Owner: P2 contributor (name
+not supplied). The [captured user request](ai-interactions/p2-phase1-user-request.md)
+preserves the current implementation request; the complete original conversation
+export, including the preceding read-only audit, remains unavailable and should
+be imported from the client when available. Existing history is preserved below.
+
+The user authorized isolated P2 fixed-point preprocessing, unit tests and a small
+20x20 pilot at horizons 5/10/20 using P1 infrastructure, with no neural network,
+dependency installation, commit or push. Branch `feature/nn-experiment` was
+confirmed with an initially clean working tree. No local AGENTS.md was found in
+the repository or checked ancestor directories.
+
+Added `backend/app/ml/preprocessing.py`, package markers, P2 tests and offline
+pilot/report tools under `backend/p2/`. Labels require G0 through G(N+1) and use
+only adjacent-frame equality for 0 <= t <= N. Original trajectory splits are
+preserved for all horizons. Existing P1 generator/loader/mapping/simulator code,
+API, frontend and other contributions were not modified. No ML dependencies were
+installed and no NN or inference model was implemented.
+
+Before implementation, existing representation/dataset tests passed: **86 passed
+in 14.94 s**. New preprocessing tests: **12 passed in 1.73 s**. Full backend suite:
+**205 passed in 16.76 s**. Commands and timing boundaries are recorded in the
+[P2 report](../backend/p2/README.md). No test failures occurred.
+
+Three-trajectory speed checks preceded 72-history Life/Crystal and Brain pilots.
+Brain's initial distributions were strongly negative, so a separate sparse Brain
+pilot used different master seeds. In total: **288 independent initial grids**,
+864 correlated trajectory/horizon rows, **16.713 s** for generation/export,
+**7,540,072 bytes** of raw P1 exports, no exact duplicate initial grids, no empty
+or initially fixed grids. All exports loaded through P1 verification, and the
+first/last of each of eight sources (16 histories) matched simulator replay.
+Remaining histories were not replayed. A separate complete source check verified
+all 288 recorded labels/seeds and every density/horizon/split count against
+fresh P1 loads and P2 preprocessing. Per-density/horizon/split counts, seeds,
+hashes, timing and environment are preserved in `backend/p2/results/`; raw exports
+remain local under ignored `backend/p2/output/` and can be regenerated.
+
+Crystal is all-positive at horizon 20 for these rules/20x20 geometry, so the
+recommendation is Life + Brian's Brain, fixed N=20, equal requested total nonzero
+probabilities .05/.10, and fresh final data/test splits. This is a recommended
+configuration, not a claim that a trained model generalizes. Tiny exploratory
+majority/density-lookup checks expose shortcuts; requested-density lookup is not
+a deployable baseline. Future model/training/metrics/checkpoint/inference work
+is proposed in the report and has not been implemented. Full AI transcript
+archiving remains incomplete; the summary does not substitute for the export.
+
 The historical document below is preserved from `backend/AI_Interactions.md`. It explicitly identifies itself as a condensed reconstructed summary, not a verbatim export. Its quoted `User`/`ChatGPT` sections must not be treated as original interaction records.
 
 Original conversation exports belong in [ai-interactions/](ai-interactions/README.md). None have been imported during this session. This index does not establish that every assistant interaction has been saved.
@@ -420,3 +637,54 @@ Remaining limitations include unbounded run duration/history size, no server com
 **User:** A raportat că verificarea independentă cu NumPy 2.3.5 a trecut 131 din 132 de teste. Testul de reproductibilitate compara inclusiv versiunea NumPy din metadatele demonstrației, generată cu 2.5.4.
 
 **Codex:** Înaintea acestei verificări, suita locală trecuse integral (85 de cazuri P1 și 47 de regresie). La solicitarea utilizatorului, Codex a exclus `numpy_version` din comparația semantică și a verificat separat versiunea documentată în demonstrație și versiunea utilizată la regenerare. A păstrat verificările array-urilor, seed-urilor și subseturilor. După ajustare a rulat numai testul modificat, care a trecut local (`1 passed`).
+
+
+## P2 Phase 4 ? optional neural network GUI, 2026-12-05
+
+Assistant: Codex (OpenAI). Branch: `feature/nn-experiment`. The original user
+request is preserved byte-for-byte in
+[Phase 4 request](ai-interactions/p2-phase4-user-request.md). This is a factual
+session journal, not a verbatim assistant/tool conversation export. The complete
+client conversation export remains unavailable and should be attached separately
+when the client offers it. Earlier phase records remain preserved.
+
+The user authorized integration of the frozen Phase 3 hybrid CNN into existing
+FastAPI/React, with no retraining, threshold changes, unrelated team changes,
+commit or push. Inspected the API, frontend, actual model/service/results,
+artifact ignore rules and engine; no P3/Q2 implementation exists in this checkout.
+Added a dedicated optional lazy-loading router, checksum-verified cached service,
+bounded independent verification adapter, P1 seeded initial generation, curated
+input-only demos, and actual saved result presentation. Shared the grid renderer
+and added painting in a separate ML component. Stale input/results are guarded
+by a revision counter. Saved scientific weaknesses remain visible.
+
+Installed test-only Playwright in the local virtual environment and used installed
+Microsoft Edge headlessly against real Vite/Uvicorn servers. Six actual inference
+and independent verification cases, existing simulation stepping, seeded random
+generation, stale clearing, the real dashboard and mobile overflow were exercised.
+Captured screenshots and machine-readable observations. No external service,
+artifact publication or browser download was used. Selected model bytes and
+all previous artifacts were preserved; no scientific experiment was rerun.
+
+Focused backend checks passed 21 tests; complete backend suite passed 250.
+Frontend component checks, build, dependency consistency and artifact preservation
+are recorded in the Phase 4 report/checks. Initial command/environment/test-fixture
+issues were corrected and are disclosed there. No frontend lint script exists.
+See [Phase 4 report](../backend/p2/results/phase4/REPORT.md) for concrete commands,
+new files, browser evidence and handoff limits. The checkpoint remains ignored
+and unpublished; a checksum-verified local installer and clean-machine setup
+instructions avoid requiring full retraining.
+
+Final Phase 4 evidence: 250 backend tests and 14 frontend tests passed; TypeScript/Vite build, pip check, npm dependency tree and git diff check passed. All 326 pre-existing experiment files remained byte-identical. Real headless Edge workflow evidence and reviewed screenshots are saved; no manual interactive browser session is claimed.
+
+
+## P2 Phase 5 intentionally discontinued - 2026-12-05
+
+The user cancelled Phase 5 and retained the completed Phase 4 implementation as the final Deliverable 3 functional scope, to keep the experiment manageable. Only four newly introduced Phase 5 source/configuration files, their three bytecode caches and two incomplete result files were removed. The active generator was stopped; no Phase 5 model was trained. No Phase 1-4 implementation file was modified during this session or needed restoration. All earlier uncommitted work was retained. The pre-Phase-5 snapshot confirms 336 prior experiment files unchanged. See [cancellation record and verification evidence](ai-interactions/p2-phase5-discontinued/README.md) and its rollback inventory. This is a factual partial journal, not a full conversation export. No reset, clean, commit or push was performed.
+
+
+## Phase 6 organizational refactor - 2026-12-05
+
+The user authorized moving the original P1/P2 experiment directories by responsibility, with P1 teammate agreement. The original request is preserved in [phase6-user-request.md](ai-interactions/phase6-user-request.md). Runtime P1/P2 code remains under app/. Tools and evidence moved to backend/experiments/dataset_generation and backend/experiments/neural_networks; installed weights moved to backend/artifacts/ml. The independent Phase 3 report moved to docs/experiments/neural_networks/phase3. Existing AI records and historical machine-readable results were preserved verbatim; original path strings in those records should be translated with [the relocation mapping](architecture/RELOCATION.md). No Phase 5 functionality was reintroduced.
+
+This is a factual session journal, not a complete conversation export. Inventoried before moving, verified every move, updated current path/import/documentation references, and retained all prior uncommitted work. No model was retrained, scientific study rerun, dataset regenerated, GUI behavior changed, commit created or artifact published. Required tests still use their own temporary fixtures. Full backend 250 tests and frontend 14 tests passed, TypeScript and production build passed, and the actual Edge headless six-case workflow passed after relocation. Original browser screenshots/results were preserved and new evidence was stored separately. See [Phase 6 report](architecture/phase6/REPORT.md), complete mapping, integrity checks, reproduction entry-point verification and browser evidence.

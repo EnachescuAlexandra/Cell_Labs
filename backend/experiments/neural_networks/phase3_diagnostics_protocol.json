@@ -1,0 +1,9 @@
+{
+  "version": "celllab.p2.phase3.diagnostics.v1",
+  "frozen_before_training": true,
+  "validation_spatial_ablation": "permute cells independently within each G0 with seed 31415; preserve state proportions and identity; measure mean absolute probability change and macro F1 against ORIGINAL labels; this is a correspondence-breaking diagnostic, not correct labeling of counterfactual simulations",
+  "ablation_selection_role": "none; architecture selection remains mean validation macro F1 on unmodified validation grids",
+  "baseline_comparator": "highest validation macro F1, ties lexical method name, frozen before confirmatory results",
+  "confirmatory_uncertainty": "1000 paired bootstrap replicates, seed 2027, resample within four automaton/density strata; selected architecture fixed seed 42 versus validation-selected baseline; report 2.5/97.5 percentiles for macro-F1 difference",
+  "interpretation": "sensitivity to spatial shuffling alone is not proof of useful spatial learning; compare predictive scores against statistical baseline on identical untouched examples"
+}

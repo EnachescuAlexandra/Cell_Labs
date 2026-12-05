@@ -1,0 +1,8 @@
+{
+  "same_config": true,
+  "identical_history": true,
+  "identical_best_epoch": true,
+  "identical_state_dict": true,
+  "first_training_seconds": 9.515877900004853,
+  "reproduction_training_seconds": 10.15336539997952
+}

@@ -1,0 +1,1226 @@
+[
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 0,
+    "seed": 17465687897852373007,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0275,
+    "initially_empty": false,
+    "initial_sha256": "c16e9bee39733f7f95c2016e882b0dfc2f9056f0c766fa22a7864c986de48486",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 1,
+    "seed": 15574726188160987070,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0125,
+    "initially_empty": false,
+    "initial_sha256": "2d229012e39c2b155e26b4717c4524dfd2fad7697c4f5d21ad1e0f65d4b583e8",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 2,
+    "seed": 14508886118340395050,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.035,
+    "initially_empty": false,
+    "initial_sha256": "e0ebe2c3f786c7966edc50af724760667347b13f292f0c6dcd7b5fd46d109218",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 3,
+    "seed": 8712965679237225603,
+    "split": "test",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.02,
+    "initially_empty": false,
+    "initial_sha256": "4f30598b2f1a63873385a976713bd4222e8197c825b7b1e8ffeba9df2ab1a9d8",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 4,
+    "seed": 14570524603420298616,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.02,
+    "initially_empty": false,
+    "initial_sha256": "271334fe19bf57577dec4da1cca1ba38f06fd3028d8217e801f090cec1470d0c",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 5,
+    "seed": 13140030157270662008,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.025,
+    "initially_empty": false,
+    "initial_sha256": "73a87a53424db2673066f2526d17b7041c964b0742552415bc3292a02bd2a7a7",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 6,
+    "seed": 9084369140859095047,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0275,
+    "initially_empty": false,
+    "initial_sha256": "ddb261ab8134b39adf2ec342c7af7c6b646e826ab79fdf4af225dd58176cb97c",
+    "first_fixed_t": 3,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 7,
+    "seed": 14830249775786626747,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.01,
+    "initially_empty": false,
+    "initial_sha256": "a6f14cba04c1410b251f702cd10ec6a073f1c7c52e8cd4c137af925d7e223f85",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 8,
+    "seed": 15935682018821025059,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.02,
+    "initially_empty": false,
+    "initial_sha256": "65f021117bb3b4c53870bd8841627d6c094258db443ce64a5a277b625d3eaaa3",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 9,
+    "seed": 11013702184098186613,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.015,
+    "initially_empty": false,
+    "initial_sha256": "4fc2192402e34ee8d8f959d178ef5479e890e7630d73d6946d635164483736b7",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 10,
+    "seed": 14763405582227245681,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0125,
+    "initially_empty": false,
+    "initial_sha256": "b6bb8f1c78e1a538331919a295eade73a48dbe6fb523135749114f411adbafe4",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 11,
+    "seed": 9761116109083363127,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.01,
+    "initially_empty": false,
+    "initial_sha256": "187c9a5e7c58429c3fd016c54bdeab5f5411d1a5c30fa9903a1d0d74040d689c",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 12,
+    "seed": 12306616369168557055,
+    "split": "test",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.025,
+    "initially_empty": false,
+    "initial_sha256": "3cb18aca188b64e084b0c67f648ff6de0ac5ae007bd67789f699327e3d09d9cd",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 13,
+    "seed": 18349699163454180821,
+    "split": "validation",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.005,
+    "initially_empty": false,
+    "initial_sha256": "b4d6690d11faa83bb3d35ab635ad9ea0f5c97c8c5b5583268013ff3d8f5449e0",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 14,
+    "seed": 3090514773732119135,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0225,
+    "initially_empty": false,
+    "initial_sha256": "1a2bfa4383fea5433af5dad6b17d12b1c809a312e68fc8c21d982362ab17c276",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 15,
+    "seed": 16076796653405409959,
+    "split": "validation",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0125,
+    "initially_empty": false,
+    "initial_sha256": "b82a480589956f222e9338ed9dc92e90a153452f61361622c07cca4d850fd01b",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 16,
+    "seed": 8966285778292467205,
+    "split": "test",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0075,
+    "initially_empty": false,
+    "initial_sha256": "eb07426f3620a2f83b7b0de69374542746babca3fcb9c2820f0ed68aaa4056d0",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 17,
+    "seed": 16793012022733176845,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.025,
+    "initially_empty": false,
+    "initial_sha256": "4f7d30037c8ed989c9f4392d037d04c8ad2803058172e8243da9e6d1913499e5",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 18,
+    "seed": 931034555853394141,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0075,
+    "initially_empty": false,
+    "initial_sha256": "aea3094eb9268247ae40dfd521b1f635ac1451f1879b1cede311569dc269a667",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 19,
+    "seed": 15234614589051253388,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.03,
+    "initially_empty": false,
+    "initial_sha256": "d2ac27095cb98804fff0f08b51d1eeb0efd5195d01b9e345af8bea0aa705f76b",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 20,
+    "seed": 10168552721573641587,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.02,
+    "initially_empty": false,
+    "initial_sha256": "ff0f31fb778a97de89e8202afa3d9dc6d6607d0c6cf8e664beac69f8a2de2466",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 21,
+    "seed": 9255309549488050992,
+    "split": "validation",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0175,
+    "initially_empty": false,
+    "initial_sha256": "4333954b582e7069d6ed564db5c22b9a322c88e0f6da215daf455ce41e7a828a",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 22,
+    "seed": 903799745982272546,
+    "split": "validation",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0275,
+    "initially_empty": false,
+    "initial_sha256": "52bef0d5c9fe11687a5078077a52bc81dbe23831e9c414ee6568ce2f0cf847ae",
+    "first_fixed_t": 10,
+    "labels": {
+      "5": 0,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.02",
+    "automaton": "brain",
+    "trajectory_id": 23,
+    "seed": 16419662930745778330,
+    "split": "train",
+    "density": 0.02,
+    "initial_nonzero_fraction": 0.0175,
+    "initially_empty": false,
+    "initial_sha256": "2859fb0ec0a2a4237619bc85d3206edb184f1481f8c732d5c4191b9f0e6bc487",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 0,
+    "seed": 3192507329878505648,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.04,
+    "initially_empty": false,
+    "initial_sha256": "007ca885f235ef77c7ce72d0e40cb7e4fa4dc3ca4a4620d3275eccdd3aa1a0dd",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 1,
+    "seed": 3014231213502637579,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0575,
+    "initially_empty": false,
+    "initial_sha256": "0a4f7591023ed31cc34dafb2882a7321b53bc433b5a09c55acec4f1ca4f52a8d",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 2,
+    "seed": 12843689006366589706,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0675,
+    "initially_empty": false,
+    "initial_sha256": "1cc5ce5c6dcaf6701c4ad7b6e73b721b1f1471bfaccda9c99df520d0cca6c0bd",
+    "first_fixed_t": 10,
+    "labels": {
+      "5": 0,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 3,
+    "seed": 16940671953822528200,
+    "split": "validation",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.04,
+    "initially_empty": false,
+    "initial_sha256": "de403a46c903e52b3aece5cc52b53b12a3aa1ae4a7d160390ee8f5a1c17a9978",
+    "first_fixed_t": 9,
+    "labels": {
+      "5": 0,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 4,
+    "seed": 12503752902491683578,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0775,
+    "initially_empty": false,
+    "initial_sha256": "8406bde27505c79136b46df2a4bd9ca26d1efc5a1a06d646fe8a119b470c15c7",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 5,
+    "seed": 1149237938592350948,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0475,
+    "initially_empty": false,
+    "initial_sha256": "efd94457d721a8b2f26f7ab760e9bb2a28277645c83f51a1532cfce13b19285b",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 6,
+    "seed": 814906825356657650,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.03,
+    "initially_empty": false,
+    "initial_sha256": "c11441561822aa9d5f49ba40fe91f6fc28e962de3b5288ef9c86842e90d623ed",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 7,
+    "seed": 3726919512956160472,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0675,
+    "initially_empty": false,
+    "initial_sha256": "7dc3974f7ba871226b240ba9f457e82ee1cbb9119abf7cbe5ab4d2ad3ff6f77b",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 8,
+    "seed": 10802382163178708925,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.065,
+    "initially_empty": false,
+    "initial_sha256": "c13664f6208c3bf52843f85f4faff3b9583c2ca6eb53bce5501d3b03a707641d",
+    "first_fixed_t": 19,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 9,
+    "seed": 13631134986798768086,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.055,
+    "initially_empty": false,
+    "initial_sha256": "f4e9a8fee18bef74ae4bca6e9c7b059bac7fe71d826473b3a1d1ae6d0e1fa58b",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 10,
+    "seed": 12720776572377625990,
+    "split": "test",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.05,
+    "initially_empty": false,
+    "initial_sha256": "1d4f9e5c9850670970cd99a2e15e6ced70eec22c6773ae7ebd5baaa3326ce487",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 11,
+    "seed": 14434879034478864161,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.03,
+    "initially_empty": false,
+    "initial_sha256": "797e4db97e7a90c51fea113c7be27498c9dfdc64951222e5a86fb2179b9f5a69",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 12,
+    "seed": 14317397986077326113,
+    "split": "test",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.05,
+    "initially_empty": false,
+    "initial_sha256": "bb3f6acf0c62039f856ef4f9e8ddad5f914e819f1020d0afd828c6593984d56c",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 13,
+    "seed": 1222585933113725088,
+    "split": "validation",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0575,
+    "initially_empty": false,
+    "initial_sha256": "38d7378f7ae4199d68f8286be727b2947d0c57db7155c3495949d2812e43d512",
+    "first_fixed_t": 5,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 14,
+    "seed": 15612196086973349281,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0625,
+    "initially_empty": false,
+    "initial_sha256": "429ddb22794b89cc21ef876ef9d7505bae7dcb76c396d317854ba667c1a1bf2d",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 15,
+    "seed": 1638323097420085846,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0575,
+    "initially_empty": false,
+    "initial_sha256": "d515eac0bb7419e076cb9b775e96bf90ee075102186af86c30ae98c25d72733f",
+    "first_fixed_t": 5,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 16,
+    "seed": 15584211500428385842,
+    "split": "validation",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0425,
+    "initially_empty": false,
+    "initial_sha256": "b580e0aad81fa9041d859095842203adf897d84ac5da4fe47aefe1826bf9dc08",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 17,
+    "seed": 17102876959432165000,
+    "split": "test",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0325,
+    "initially_empty": false,
+    "initial_sha256": "8544f7b663b069f36ea36c709cf27e08e7db7123afbf6aef90b1715f3e2fa786",
+    "first_fixed_t": 3,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 18,
+    "seed": 9442066959737091811,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.03,
+    "initially_empty": false,
+    "initial_sha256": "d8023296bf8fa0187652a44475dcf0818f471a883a361c6a4fb7bb89866db172",
+    "first_fixed_t": 4,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 19,
+    "seed": 1777919967965230430,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.04,
+    "initially_empty": false,
+    "initial_sha256": "192d776829b75af1d4a484983f7662cfdd09cba50fa51e2aa903ad61590ee94b",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 20,
+    "seed": 17249082037203851987,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.03,
+    "initially_empty": false,
+    "initial_sha256": "5484d2e615fa44f0527baa1abe1c5058b6f01635483cf9b0afd9993ebcded73f",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 21,
+    "seed": 412256514628966744,
+    "split": "validation",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0425,
+    "initially_empty": false,
+    "initial_sha256": "7e8bfc4474e6dbe25106b8dc01f5575d3468e1777900ffe09170a951c600290b",
+    "first_fixed_t": 2,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 22,
+    "seed": 1130762282643385899,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.04,
+    "initially_empty": false,
+    "initial_sha256": "fd00ebf675b94d7ef2e8eaacaf69726a082e6f413c14541abb64f3bca55e1114",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.05",
+    "automaton": "brain",
+    "trajectory_id": 23,
+    "seed": 12833285229647269906,
+    "split": "train",
+    "density": 0.05,
+    "initial_nonzero_fraction": 0.0375,
+    "initially_empty": false,
+    "initial_sha256": "07d8a23ee875f5ab2bf4941f73d21de6c4aea378b1a6e39ceea2e401c569a9e9",
+    "first_fixed_t": 3,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 0,
+    "seed": 14424790100149303925,
+    "split": "test",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1125,
+    "initially_empty": false,
+    "initial_sha256": "ad82f3a2340c056b847770b459699967e6bb7e131b956b5765f23d8249ff53fc",
+    "first_fixed_t": 17,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 1,
+    "seed": 15163250741507668481,
+    "split": "validation",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.0975,
+    "initially_empty": false,
+    "initial_sha256": "315921e56882cc8f7ee63885134222ff6ff42ccece55f0a7a2d049caa36c4ab7",
+    "first_fixed_t": 11,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 2,
+    "seed": 2748892703420762702,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1075,
+    "initially_empty": false,
+    "initial_sha256": "000bbece503951d469a0f79b1b849ac3fe33f472f9b49ae09d91524e8fa74070",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 3,
+    "seed": 6480420465843807805,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.12,
+    "initially_empty": false,
+    "initial_sha256": "3d0ee4fa84084190d29158655d51d0b97ec0c2e2b13ee252f770c9cd1244b402",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 4,
+    "seed": 13582330747816251384,
+    "split": "validation",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.0925,
+    "initially_empty": false,
+    "initial_sha256": "4a9427a7c57212a69f60d3473232aaaecde89670d88e9de6a6a2de4c02d3c2c5",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 5,
+    "seed": 6846098990730312704,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.115,
+    "initially_empty": false,
+    "initial_sha256": "d15340685a5fad01356d12e625f3a35a78d9d851f2d497d4db00d64623e9f33c",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 6,
+    "seed": 15198851642386600506,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.0925,
+    "initially_empty": false,
+    "initial_sha256": "d2bdf7dff615266f5364616c43efcc1b6fc573d52053168f7bdf5fcd68a35e21",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 7,
+    "seed": 15459549872847593717,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.13,
+    "initially_empty": false,
+    "initial_sha256": "d7f1b249d59298357982a492bbee91d555facb0f34047fed73d0a12ab37541ab",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 8,
+    "seed": 6706992518049245890,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.105,
+    "initially_empty": false,
+    "initial_sha256": "b2a9206de3b6acbeb23fe6b7419ec1d786658c6fe92a73d30178e682a7b6bea7",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 9,
+    "seed": 5235049917285479153,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.095,
+    "initially_empty": false,
+    "initial_sha256": "c01b97b41ee09f7dc601bf3f4ae53adc8e61ae8ba82f0246e85b2d26866dcd12",
+    "first_fixed_t": 16,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 10,
+    "seed": 7029866809792364020,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.095,
+    "initially_empty": false,
+    "initial_sha256": "e8f38d180981456daf362478851126d6b5231449cb6a77ba54d60726e996e58a",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 11,
+    "seed": 1051459664908231928,
+    "split": "test",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.0875,
+    "initially_empty": false,
+    "initial_sha256": "ef8b5b689aa7b35aa55e5ef6cfa8a34a9e03baba1233ff872fa84b91fdf27b00",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 12,
+    "seed": 1840846201270990179,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.115,
+    "initially_empty": false,
+    "initial_sha256": "d4261c0801ef98cdaacc408d6bf1185a8662d7cb5a249142d0c655e8255561ca",
+    "first_fixed_t": 7,
+    "labels": {
+      "5": 0,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 13,
+    "seed": 17314535710814184227,
+    "split": "test",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1125,
+    "initially_empty": false,
+    "initial_sha256": "69cdd1f6e4e4fd6bc505d88331aebffdfdfad3180262958391c115c9413d90e8",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 14,
+    "seed": 10372722571037479626,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.095,
+    "initially_empty": false,
+    "initial_sha256": "c478038dd2b457d50427b59ed9c95782421228d4dbc8a56e46839cd42df33821",
+    "first_fixed_t": 10,
+    "labels": {
+      "5": 0,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 15,
+    "seed": 3905062469336063920,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.115,
+    "initially_empty": false,
+    "initial_sha256": "4180fd7115ab444dcc433bd9497ade5493f6cca9dd842a98575c29cbf2c0508f",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 16,
+    "seed": 8343538963194274886,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1075,
+    "initially_empty": false,
+    "initial_sha256": "ef5ef3abccaa54e87b291e148f4eddd126b4fa9a1f8f847fcb5301949cdfb98e",
+    "first_fixed_t": 14,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 17,
+    "seed": 1031975214524431930,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1,
+    "initially_empty": false,
+    "initial_sha256": "c7817e1b983a756f9da1c2b23e6de2fdc6e24f37ef5a320c23cc887e62e7c7a6",
+    "first_fixed_t": 20,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 18,
+    "seed": 15430534109837792798,
+    "split": "validation",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.085,
+    "initially_empty": false,
+    "initial_sha256": "c4eaa29c7ca05abe0eb64711dbb2ec162bf222a1bb473981f01243b3a2f4a6a6",
+    "first_fixed_t": 3,
+    "labels": {
+      "5": 1,
+      "10": 1,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 19,
+    "seed": 10490000604141873004,
+    "split": "validation",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.13,
+    "initially_empty": false,
+    "initial_sha256": "4fcdeb4e2fa6882c9f6380552f7daad2e972e7c8e6ba3cd0bece05ba4ee18783",
+    "first_fixed_t": 11,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 20,
+    "seed": 10104031775693382669,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1025,
+    "initially_empty": false,
+    "initial_sha256": "610a0bdee53e7d6a13c7fb32e9a46914e85b77108f34b76975252fb36b8e9a20",
+    "first_fixed_t": 11,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 21,
+    "seed": 4785776742159499530,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1075,
+    "initially_empty": false,
+    "initial_sha256": "48cfdbe12e45de0f40ee88bb355b5ec33798b197d93ac27f3ff3389f777562a7",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 22,
+    "seed": 5233977377185208560,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.1225,
+    "initially_empty": false,
+    "initial_sha256": "1d051e10423ef5af44e5836a38fd92ee24652ea124321c680ce6ef9a9c73ad18",
+    "first_fixed_t": 17,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    }
+  },
+  {
+    "source": "brain_q0.1",
+    "automaton": "brain",
+    "trajectory_id": 23,
+    "seed": 7470445880465942185,
+    "split": "train",
+    "density": 0.1,
+    "initial_nonzero_fraction": 0.125,
+    "initially_empty": false,
+    "initial_sha256": "fcc6b2c3632d6c13b6eba7c56bc588d82ffb9d9178544199e13a1e43f4ec843d",
+    "first_fixed_t": null,
+    "labels": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    }
+  }
+]

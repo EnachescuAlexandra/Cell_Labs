@@ -12,8 +12,8 @@ from app.datasets.generation import generate, initial_grid, trajectory, trajecto
 from app.datasets.split import split_trajectories
 from app.engine.simulator import next_generation
 from app.representation.mapping import StateMap
-from p1.benchmark import measure
-from p1.fixtures import CASES, ROOT
+from experiments.dataset_generation.benchmark import measure
+from experiments.dataset_generation.fixtures import CASES, ROOT
 
 
 @pytest.fixture
@@ -110,7 +110,7 @@ def test_corrupt_content_with_valid_digest(tmp_path, definition, field):
 
 @pytest.mark.parametrize("name", CASES)
 def test_shared_fixtures(name):
-    ds = load_dataset(ROOT / "p1/fixtures" / name)
+    ds = load_dataset(ROOT / "experiments/dataset_generation/fixtures" / name)
     assert ds.frames.shape == (6, 5, 32, 48)
     grid = StateMap(ds.metadata.automaton.states).decode(ds.frames[0, 0])
     np.testing.assert_array_equal(trajectory(ds.metadata.automaton, grid, 4), ds.frames[0])
@@ -129,9 +129,9 @@ def test_cli_and_fixture_regeneration(tmp_path):
                    cwd=ROOT, check=True)
     assert load_dataset(dest).frames.shape == (3, 3, 3, 3)
     shared = tmp_path / "shared"
-    subprocess.run([sys.executable, "-B", "-m", "p1.fixtures", str(shared)], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-B", "-m", "experiments.dataset_generation.fixtures", str(shared)], cwd=ROOT, check=True)
     for name in CASES:
-        original = load_dataset(ROOT / "p1/fixtures" / name)
+        original = load_dataset(ROOT / "experiments/dataset_generation/fixtures" / name)
         regenerated = load_dataset(shared / name)
         np.testing.assert_array_equal(original.frames, regenerated.frames)
         np.testing.assert_array_equal(original.seeds, regenerated.seeds)
