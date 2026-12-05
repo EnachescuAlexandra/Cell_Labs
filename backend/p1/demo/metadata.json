@@ -1,0 +1,169 @@
+{
+  "version": "celllab.p1.v2",
+  "axes": "trajectory,time,row,column",
+  "order": "C",
+  "rng": "PCG64",
+  "numpy_version": "2.5.4",
+  "automaton": {
+    "name": "Game of Life",
+    "width": 12,
+    "height": 10,
+    "states": [
+      "DEAD",
+      "ALIVE"
+    ],
+    "neighborhood": "moore",
+    "boundary": "fixed",
+    "default": "keep",
+    "rules": [
+      {
+        "from": "DEAD",
+        "to": "ALIVE",
+        "conditions": [
+          {
+            "state": "ALIVE",
+            "operator": "==",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "from": "ALIVE",
+        "to": "DEAD",
+        "conditions": [
+          {
+            "state": "ALIVE",
+            "operator": "<",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "from": "ALIVE",
+        "to": "DEAD",
+        "conditions": [
+          {
+            "state": "ALIVE",
+            "operator": ">",
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  "state_to_id": {
+    "DEAD": 0,
+    "ALIVE": 1
+  },
+  "dtype": "|u1",
+  "master_seed": 1101,
+  "trajectory_count": 20,
+  "steps": 6,
+  "probabilities": null,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "sha256": "7d3e6b2a7f2849b25d8ec6315441c1797102dbf26b4632f23e785c5cf562bf92",
+  "densities": [
+    0.15,
+    0.35,
+    0.65
+  ],
+  "density_by_id": [
+    0.65,
+    0.15,
+    0.65,
+    0.15,
+    0.35,
+    0.35,
+    0.65,
+    0.65,
+    0.65,
+    0.35,
+    0.35,
+    0.65,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.35,
+    0.35,
+    0.35
+  ],
+  "seeds_by_id": [
+    2672801787979857344,
+    5933980330697929628,
+    11759089001281919114,
+    14804525927007405436,
+    16134584140341910466,
+    2919503502265048250,
+    17328777093169512539,
+    2241572058576030744,
+    10513284926052369187,
+    932555330122085820,
+    141798349540252902,
+    874075225425816796,
+    4804902164082598800,
+    10361543294298798154,
+    14443578218273770861,
+    9731466865102696711,
+    1735644320721492143,
+    17955787245052802500,
+    5260954389752883251,
+    5206886222441281335
+  ],
+  "split_ids": {
+    "train": [
+      15,
+      19,
+      0,
+      13,
+      17,
+      8,
+      14,
+      18,
+      2,
+      16,
+      10,
+      7,
+      1,
+      4
+    ],
+    "validation": [
+      6,
+      3,
+      9
+    ],
+    "test": [
+      11,
+      12,
+      5
+    ]
+  },
+  "examples": {
+    "train": 84,
+    "validation": 18,
+    "test": 18
+  },
+  "subset_sha256": {
+    "train": "72b459dab579f584abad7e41cfb03569841accbc6ad9147d1e21a857dd403fe4",
+    "validation": "d8412439b7971e5d78349b21a7f2349ba72e68b56ddd04f1c961cb6068994c11",
+    "test": "c7194d41815de462e38dff0635619afc69fdb0d3f5743c7d49c05219bdcda986"
+  },
+  "array_schema": {
+    "X": "|u1 [example,row,column]",
+    "y": "|u1 [example,row,column]",
+    "trajectory_ids": "<i8 [example]",
+    "generation_indices": "<i8 [example]",
+    "frames": "|u1 [trajectory,time,row,column]",
+    "seeds": "<u8 [trajectory]",
+    "split_ids": "<i8 [trajectory in split]"
+  },
+  "methodology": "independent PCG64 cells; L6 next_generation; whole trajectories",
+  "sparse_default_id": 0,
+  "packed_bits": 1,
+  "packed_order": "LSB first; high zero padding per frame"
+}

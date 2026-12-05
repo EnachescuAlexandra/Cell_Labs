@@ -398,3 +398,25 @@ Used the Sites skill's local-only workflow; no Site registration, source synchro
 Actual checks: full Python suite **102 passed** (including pre-existing tests and 14 API cases); frontend component tests **4 passed**; TypeScript compilation and Vite production build passed. Live HTTP integration through real Vite and FastAPI verified HTML, health/discovery, all five loads and one/two-step simulations, agreement of one-step results with retained history, Run All, and structured validation errors. Frontend tests use mocked responses; they do not constitute browser end-to-end tests. API persistence tests use temporary directories. No browser visual inspection or manual browser save/recover/file-picker demonstration was performed.
 
 Remaining limitations include unbounded run duration/history size, no server computation cancellation/authentication/job queue/deployment, nontransactional JSON storage, and unavailable intermediate frames when history was not retained. Full original AI transcript exports remain a separate documentation task. Detailed handoff: [WEB_INTERFACE.md](WEB_INTERFACE.md).
+
+---
+
+## P1 – D3 (L11) – Dataset și reprezentări numerice
+
+**AI Assistant:** Codex (OpenAI)
+
+### 1. Cerințe și implementare
+
+**User:** A solicitat implementarea contribuției P1 conform celor 23 de secțiuni din `P1_REQUIREMENTS.md`: date reproductibile pentru P2, reprezentări reversibile și fixture-uri comune pentru P4, cu reutilizarea motorului L6.
+
+**Codex:** A implementat generatorul și loaderul, apoi a completat exportul după verificarea specificației integrale. Generatorul atribuie câte un seed fiecărei traiectorii și folosește `next_generation()` pentru fiecare pas. Împarte traiectoriile înainte de formarea perechilor de generații consecutive și verifică absența ID-urilor și a grilelor inițiale comune între subseturi. Demonstrația Game of Life cuprinde 20 de traiectorii și 120 de perechi, distribuite în arhivele train, validation și test (84, 18 și 18 perechi). Metadatele păstrează parametrii de reproducere.
+
+### 2. Reprezentări și evaluare
+
+**Codex:** A implementat un mapping comun în ordinea stărilor din definiție. Formatul dense păstrează matricea de ID-uri unsigned, sparse reține pozițiile și valorile diferite de ID 0, iar packed împachetează fiecare ID în numărul minim de biți. A verificat reconstrucția exactă și a măsurat dimensiunea datelor și timpii de codificare și decodificare pe aceleași 175 de cadre, în zece scenarii și cu 15 repetări. Rezultatele sunt disponibile în [tabelul comparativ](../backend/p1/BENCHMARK.md) și în [fișierul CSV](../backend/p1/benchmark.csv).
+
+### 3. Testare și compatibilitate NumPy
+
+**User:** A raportat că verificarea independentă cu NumPy 2.3.5 a trecut 131 din 132 de teste. Testul de reproductibilitate compara inclusiv versiunea NumPy din metadatele demonstrației, generată cu 2.5.4.
+
+**Codex:** Înaintea acestei verificări, suita locală trecuse integral (85 de cazuri P1 și 47 de regresie). La solicitarea utilizatorului, Codex a exclus `numpy_version` din comparația semantică și a verificat separat versiunea documentată în demonstrație și versiunea utilizată la regenerare. A păstrat verificările array-urilor, seed-urilor și subseturilor. După ajustare a rulat numai testul modificat, care a trecut local (`1 passed`).

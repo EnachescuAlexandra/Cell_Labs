@@ -1,0 +1,89 @@
+{
+  "version": "celllab.p1.v1",
+  "axes": "trajectory,time,row,column",
+  "order": "C",
+  "rng": "PCG64",
+  "numpy_version": "2.5.4",
+  "automaton": {
+    "name": "Cyclic Cellular Automaton",
+    "width": 48,
+    "height": 32,
+    "states": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "neighborhood": "moore",
+    "boundary": "fixed",
+    "default": "keep",
+    "rules": [
+      {
+        "from": "0",
+        "to": "1",
+        "conditions": [
+          {
+            "state": "1",
+            "operator": ">=",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "from": "1",
+        "to": "2",
+        "conditions": [
+          {
+            "state": "2",
+            "operator": ">=",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "from": "2",
+        "to": "3",
+        "conditions": [
+          {
+            "state": "3",
+            "operator": ">=",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "from": "3",
+        "to": "0",
+        "conditions": [
+          {
+            "state": "0",
+            "operator": ">=",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  "state_to_id": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "dtype": "|u1",
+  "master_seed": 1101,
+  "trajectory_count": 6,
+  "steps": 4,
+  "probabilities": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "sha256": "b793fbc9561a261d7cf1facbc6a6dcfd84b51fd69ae9a34137512f5fe15bd0c5"
+}

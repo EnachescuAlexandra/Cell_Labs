@@ -1,0 +1,72 @@
+{
+  "version": "celllab.p1.v1",
+  "axes": "trajectory,time,row,column",
+  "order": "C",
+  "rng": "PCG64",
+  "numpy_version": "2.5.4",
+  "automaton": {
+    "name": "Game of Life",
+    "width": 48,
+    "height": 32,
+    "states": [
+      "DEAD",
+      "ALIVE"
+    ],
+    "neighborhood": "moore",
+    "boundary": "fixed",
+    "default": "keep",
+    "rules": [
+      {
+        "from": "DEAD",
+        "to": "ALIVE",
+        "conditions": [
+          {
+            "state": "ALIVE",
+            "operator": "==",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "from": "ALIVE",
+        "to": "DEAD",
+        "conditions": [
+          {
+            "state": "ALIVE",
+            "operator": "<",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "from": "ALIVE",
+        "to": "DEAD",
+        "conditions": [
+          {
+            "state": "ALIVE",
+            "operator": ">",
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  "state_to_id": {
+    "DEAD": 0,
+    "ALIVE": 1
+  },
+  "dtype": "|u1",
+  "master_seed": 1101,
+  "trajectory_count": 6,
+  "steps": 4,
+  "probabilities": [
+    0.5,
+    0.5
+  ],
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "sha256": "a5004617092b45c6ad9d8d3990570cea5f190119a981a55bc596bf5eaea498d0"
+}

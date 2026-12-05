@@ -1,0 +1,63 @@
+{
+  "version": "celllab.p1.v1",
+  "axes": "trajectory,time,row,column",
+  "order": "C",
+  "rng": "PCG64",
+  "numpy_version": "2.5.4",
+  "automaton": {
+    "name": "Brian's Brain",
+    "width": 48,
+    "height": 32,
+    "states": [
+      "OFF",
+      "FIRING",
+      "DYING"
+    ],
+    "neighborhood": "moore",
+    "boundary": "fixed",
+    "default": "keep",
+    "rules": [
+      {
+        "from": "FIRING",
+        "to": "DYING",
+        "conditions": []
+      },
+      {
+        "from": "DYING",
+        "to": "OFF",
+        "conditions": []
+      },
+      {
+        "from": "OFF",
+        "to": "FIRING",
+        "conditions": [
+          {
+            "state": "FIRING",
+            "operator": "==",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  "state_to_id": {
+    "OFF": 0,
+    "FIRING": 1,
+    "DYING": 2
+  },
+  "dtype": "|u1",
+  "master_seed": 1101,
+  "trajectory_count": 6,
+  "steps": 4,
+  "probabilities": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "sha256": "4ce3100e3c541fb50caa899762f557469350955e5cc727dad7fe8ee6c0056e0d"
+}

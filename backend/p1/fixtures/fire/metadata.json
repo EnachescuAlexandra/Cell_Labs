@@ -1,0 +1,58 @@
+{
+  "version": "celllab.p1.v1",
+  "axes": "trajectory,time,row,column",
+  "order": "C",
+  "rng": "PCG64",
+  "numpy_version": "2.5.4",
+  "automaton": {
+    "name": "Forest Fire",
+    "width": 48,
+    "height": 32,
+    "states": [
+      "EMPTY",
+      "TREE",
+      "FIRE"
+    ],
+    "neighborhood": "moore",
+    "boundary": "fixed",
+    "default": "keep",
+    "rules": [
+      {
+        "from": "FIRE",
+        "to": "EMPTY",
+        "conditions": []
+      },
+      {
+        "from": "TREE",
+        "to": "FIRE",
+        "conditions": [
+          {
+            "state": "FIRE",
+            "operator": ">=",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  "state_to_id": {
+    "EMPTY": 0,
+    "TREE": 1,
+    "FIRE": 2
+  },
+  "dtype": "|u1",
+  "master_seed": 1101,
+  "trajectory_count": 6,
+  "steps": 4,
+  "probabilities": [
+    0.15,
+    0.425,
+    0.425
+  ],
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "sha256": "d030bc630d1b2cc04e98e8c6b6f4aaca9114d689e6cbda90f747ff8d697b8d87"
+}
