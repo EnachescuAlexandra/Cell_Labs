@@ -1,0 +1,17 @@
+{
+  "verified_trajectory_labels_seeds_splits": 1200,
+  "unique_numeric_initial_grids": 1200,
+  "duplicates_against_pilot": 0,
+  "pilot_numeric_grids_checked": 288,
+  "replay_verified": [
+    "life_q0.05:0",
+    "life_q0.05:299",
+    "life_q0.1:0",
+    "life_q0.1:299",
+    "brain_q0.05:0",
+    "brain_q0.05:299",
+    "brain_q0.1:0",
+    "brain_q0.1:299"
+  ],
+  "note": "Exact numeric duplicate check ignores identity; symmetries/near-duplicates not checked."
+}

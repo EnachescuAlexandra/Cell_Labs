@@ -94,3 +94,21 @@ Large generation counts remain unbounded to match the runner; computation and re
 5. **1:40–2:00:** Run All, inspect one of the four returned results, and Pause or Reset before leaving.
 
 This is a proposed demo scenario, not a record of a completed manual browser demonstration. Work remains on `feature/react-frontend-mvp`; no branch switch, commit, push, or merge was performed.
+
+
+## Optional P2 Neural Network section
+
+The same application now exposes a Neural Network tab with editable 20×20
+initial grids, seeded P1 generation, compatible simulator-G0 reuse and six
+curated examples. Predict runs the frozen hybrid CNN without simulation; Verify
+is an explicit independent bounded simulation through G21. The results view
+reads the actual Phase 2/3 artifacts. Other automata and dimensions remain in
+the original Simulation tab. Missing optional Torch/checkpoint dependencies do
+not disable the simulator.
+
+Install the checksum-verified selected checkpoint and optional Python dependency
+using [P2 instructions](../backend/experiments/neural_networks/README.md). No training is required for
+launch. See the [integration report](../backend/experiments/neural_networks/results/phase4/REPORT.md) for
+the `/api/ml` endpoint contract, model availability, scientific caveats, tests
+and screenshots. No P3/Q2 implementation was found; verification currently uses
+a minimal separate adapter around the existing engine.

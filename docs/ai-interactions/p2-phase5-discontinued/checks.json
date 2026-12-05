@@ -1,0 +1,44 @@
+{
+  "backend": {
+    "passed": 250,
+    "seconds": 69.6,
+    "command": "cd backend; ../.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.test-tmp/phase4-retained"
+  },
+  "frontend": {
+    "passed": 14,
+    "vitest_seconds": 23.95,
+    "command": "cd frontend; npm.cmd test",
+    "production_build": "passed",
+    "build_seconds": 2.47,
+    "typescript": "passed",
+    "dependency_tree": "npm.cmd ls --depth=0 passed"
+  },
+  "pip_check": "No broken requirements found",
+  "git_diff_check": "passed; line-ending advisory only",
+  "phase4_gui": {
+    "browser": "Installed Microsoft Edge, headless Playwright",
+    "checks": [
+      "existing simulator step",
+      "six curated predictions and separate verification",
+      "stale result clearing after edit",
+      "seeded generation",
+      "saved dashboard and plot",
+      "mobile dashboard overflow",
+      "no browser page errors"
+    ],
+    "curated_cases": 6,
+    "page_errors": [],
+    "screenshots_reviewed": [
+      "brain-incorrect.png",
+      "experimental-dashboard.png"
+    ],
+    "evidence_saved_separately": true
+  },
+  "preservation": {
+    "artifact_count": 336,
+    "changed": [],
+    "selected_checkpoint_sha256": "b1352f0e2949302bee58a9afa9b759774b30522ef112894086bf7552e55967a4"
+  },
+  "phase5_functionality_removed": true,
+  "no_commits_or_pushes": true
+}

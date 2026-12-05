@@ -4,20 +4,20 @@ P1 generează istorice numerice prin motorul L6, le împarte pe traiectorii și 
 
 ## Generare și regenerare
 
-În terminalul PowerShell din PyCharm, setați directorul de lucru la `C:\Users\Adela\PycharmProjects\Cell_Labs\backend`. Comenzile folosesc mediu virtual existent; exporturile de date folosesc directoare noi. Pentru generare, succesul este indicat de codul de ieșire 0 și de fișierele create.
+În terminalul PowerShell din PyCharm, setați directorul de lucru la `<repository>\backend`. Comenzile folosesc mediu virtual existent; exporturile de date folosesc directoare noi. Pentru generare, succesul este indicat de codul de ieșire 0 și de fișierele create.
 
 ```powershell
 $py = '..\.venv\Scripts\python.exe'
-# 1. Regenerarea demonstrației livrate în p1/demo într-un director nou
-& $py -B -m app.datasets automata/game_of_life.json output/demo --seed 1101 --trajectories 20 --steps 6 --width 12 --height 10 --densities 0.15 0.35 0.65
+# 1. Regenerarea demonstrației livrate în experiments/dataset_generation/demo într-un director nou
+& $py -B -m app.datasets automata/game_of_life.json experiments/dataset_generation/output/demo --seed 1101 --trajectories 20 --steps 6 --width 12 --height 10 --densities 0.15 0.35 0.65
 # 2. Dataset mai mare pentru experimentul P2 (parametri ajustabili)
-& $py -B -m app.datasets automata/game_of_life.json output/life_large --seed 42 --trajectories 200 --steps 20 --width 32 --height 32 --densities 0.15 0.35 0.65 --ratios 0.70 0.15 0.15
+& $py -B -m app.datasets automata/game_of_life.json experiments/dataset_generation/output/life_large --seed 42 --trajectories 200 --steps 20 --width 32 --height 32 --densities 0.15 0.35 0.65 --ratios 0.70 0.15 0.15
 # 3. Încărcare și inspecție. Output: (84, 10, 12) (18, 10, 12) (18, 10, 12)
-& $py -B -c "from app.datasets.archive import load_dataset; d=load_dataset('p1/demo'); print(*(d.subset(s).X.shape for s in d.splits))"
+& $py -B -c "from app.datasets.archive import load_dataset; d=load_dataset('experiments/dataset_generation/demo'); print(*(d.subset(s).X.shape for s in d.splits))"
 # 4. Regenerarea celor cinci seturi aleatoare comune
-& $py -B -m p1.fixtures output/shared
+& $py -B -m experiments.dataset_generation.fixtures experiments/dataset_generation/output/shared
 # 5. Benchmark pe corpusul livrat; scrie benchmark.csv și BENCHMARK.md
-& $py -B -m p1.benchmark p1/fixtures --output output/measurements --repeats 15
+& $py -B -m experiments.dataset_generation.benchmark experiments/dataset_generation/fixtures --output experiments/dataset_generation/output/measurements --repeats 15
 # 6. Doar P1 (85 de cazuri)
 & $py -B -m pytest -p no:cacheprovider -q tests/test_p1_representation.py tests/test_p1_datasets.py tests/test_p1_l11.py
 # 7. Regresie completă, inclusiv P1 (132 de cazuri)
@@ -33,7 +33,7 @@ Generatorul citește definiția L6. Pentru fiecare ID de traiectorie pornește d
 ```python
 from app.datasets.archive import load_dataset
 
-ds = load_dataset("p1/demo")
+ds = load_dataset("experiments/dataset_generation/demo")
 train = ds.subset("train")
 X, y = train.X, train.y
 seed = ds.metadata.seeds_by_id[int(train.trajectory_ids[0])]
@@ -67,7 +67,7 @@ from app.datasets.archive import load_dataset
 from app.representation.mapping import StateMap
 from app.representation.codecs import encode_packed, decode_packed
 
-ds = load_dataset("p1/fixtures/cyclic")
+ds = load_dataset("experiments/dataset_generation/fixtures/cyclic")
 mapping = StateMap(ds.metadata.automaton.states)
 frame = ds.frames[0, 0]
 symbols = mapping.decode(frame)
@@ -90,10 +90,10 @@ Toate reprezentările acceptă automate multistare. Pentru K=3, codul binar 3 es
 
 Fiecare dintre cele cinci seturi aleatoare conține șase istorice cu câte cinci cadre de 32 de rânduri și 48 de coloane, seed principal 1101. Cele cinci scenarii acoperă Game of Life cu două densități inițiale, Brian’s Brain, Forest Fire și automatul ciclic. Parametrii individuali se găsesc în [fixtures.py](fixtures.py) și în metadatele fiecărui dataset. P4 poate folosi `ds.frames[i, t]` pentru o grilă și `ds.frames[i]` pentru un istoric întreg.
 
-Pentru cele cinci istorice deterministe suplimentare, P4 poate folosi direct următorul exemplu din `backend`. Blinker și block au 5 × 5 celule. Grilele uniforme și exemplul de densitate ridicată au 7 × 13 celule. Fiecare istoric include cinci cadre consecutive. Pentru întregul corpus folosiți `benchmark_cases(Path("p1/fixtures"))`. Crystal Growth nu are definiție sau contract identificabil în repository.
+Pentru cele cinci istorice deterministe suplimentare, P4 poate folosi direct următorul exemplu din `backend`. Blinker și block au 5 × 5 celule. Grilele uniforme și exemplul de densitate ridicată au 7 × 13 celule. Fiecare istoric include cinci cadre consecutive. Pentru întregul corpus folosiți `benchmark_cases(Path("experiments/dataset_generation/fixtures"))`. Crystal Growth nu are definiție sau contract identificabil în repository.
 
 ```python
-from p1.fixtures import reference_histories
+from experiments.dataset_generation.fixtures import reference_histories
 
 patterns = {name: frames for name, definition, frames in reference_histories()}
 block = patterns["block"]             # (5, 5, 5)

@@ -11,3 +11,5 @@ Register each export in [../AI_Interactions.md](../AI_Interactions.md). No origi
 - Keep original files; add separate summaries if helpful.
 - List unavailable sessions or missing parts explicitly in the index.
 - Review for secrets and personal data before submission.
+
+P2 Phase 4 preserves the original supplied request in [p2-phase4-user-request.md](p2-phase4-user-request.md). The assistant/tool conversation remains represented only by the explicitly partial session journal until a full client export is available.

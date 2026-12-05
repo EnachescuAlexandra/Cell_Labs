@@ -1,0 +1,13 @@
+{
+  "description": "Generation only, 3 trajectories, 20x20, 21 steps; uniform initial states; cold single sample per automaton, not a robust throughput benchmark.",
+  "seed": 20261205,
+  "commands": [
+    "..\\.venv\\Scripts\\python.exe -B -m p2.pilot --benchmark-only",
+    "..\\.venv\\Scripts\\python.exe -B -m p2.pilot --benchmark-only --automata brain"
+  ],
+  "results": [
+    {"automaton": "life", "seconds": 0.207618199987337, "seconds_per_trajectory": 0.06920606666244566},
+    {"automaton": "crystal", "seconds": 0.1002343000145629, "seconds_per_trajectory": 0.033411433338187635},
+    {"automaton": "brain", "seconds": 0.19849989999784157, "seconds_per_trajectory": 0.06616663333261386}
+  ]
+}

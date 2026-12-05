@@ -1,0 +1,2 @@
+# Optional report plotting; unnecessary for training, evaluation or inference.
+matplotlib==3.11.2

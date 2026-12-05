@@ -13,12 +13,12 @@ from app.representation.codecs import (
 )
 from app.representation.format import frame_header, header_bytes
 from app.representation.mapping import StateMap
-from p1.benchmark import benchmark_rows, write_results
-from p1.fixtures import ROOT, reference_histories
+from experiments.dataset_generation.benchmark import benchmark_rows, write_results
+from experiments.dataset_generation.fixtures import ROOT, reference_histories
 
 
 def test_demo_contract_and_reproducibility(tmp_path):
-    ds = load_dataset(ROOT / "p1/demo")
+    ds = load_dataset(ROOT / "experiments/dataset_generation/demo")
     m = ds.metadata
     assert m.examples == {"train": 84, "validation": 18, "test": 18}
     assert [len(ds.splits[k]) for k in SUBSET_FILES] == [14, 3, 3]
@@ -51,7 +51,7 @@ def test_demo_contract_and_reproducibility(tmp_path):
 
 @pytest.mark.parametrize("p", [0.0, 1.0, -0.5, 1.5])
 def test_degenerate_or_invalid_density(tmp_path, p):
-    spec = load_dataset(ROOT / "p1/demo").metadata.automaton
+    spec = load_dataset(ROOT / "experiments/dataset_generation/demo").metadata.automaton
     with pytest.raises(ValueError, match="identical initial grids|binary densities"):
         export_dataset(tmp_path / "bad", spec, 3, 1, 0, densities=[p])
     assert not (tmp_path / "bad").exists()
@@ -59,7 +59,7 @@ def test_degenerate_or_invalid_density(tmp_path, p):
 
 @pytest.mark.parametrize("missing", ["metadata.json", "train.npz", "val.npz", "test.npz"])
 def test_missing_export_member(tmp_path, missing):
-    spec = load_dataset(ROOT / "p1/demo").metadata.automaton
+    spec = load_dataset(ROOT / "experiments/dataset_generation/demo").metadata.automaton
     path = export_dataset(tmp_path / "ds", spec, 3, 0, 0)
     assert load_dataset(path).subset("test").X.shape == (0, 10, 12)
     (path / missing).unlink()
@@ -68,7 +68,7 @@ def test_missing_export_member(tmp_path, missing):
 
 
 def test_wrong_indices_even_with_valid_checksum(tmp_path):
-    spec = load_dataset(ROOT / "p1/demo").metadata.automaton
+    spec = load_dataset(ROOT / "experiments/dataset_generation/demo").metadata.automaton
     path = export_dataset(tmp_path / "bad", spec, 3, 2, 0)
     file = path / "val.npz"
     with np.load(file, allow_pickle=False) as archive:

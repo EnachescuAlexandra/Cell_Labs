@@ -1,0 +1,45 @@
+{
+  "backend": {
+    "focused_api_tests": 21,
+    "full_suite_passed": 250,
+    "full_suite_seconds": 60.44
+  },
+  "frontend": {
+    "existing_tests": 5,
+    "new_tests": 9,
+    "passed": 14,
+    "vitest_seconds": 17.67,
+    "production_build": "passed",
+    "typescript": "passed",
+    "lint": "not configured",
+    "dependency_tree": "npm ls --depth=0 passed"
+  },
+  "python_dependencies": "pip check: No broken requirements found",
+  "git_diff_check": "passed (Git line-ending advisory only)",
+  "browser": {
+    "engine": "Installed Microsoft Edge, headless Playwright",
+    "checks": "See browser.json; six predictions, separate exact verification, simulator, editing, random generation, dashboard, mobile layout",
+    "manual_interactive_session": false,
+    "screenshots_visually_reviewed": true
+  },
+  "preservation": {
+    "artifact_count": 326,
+    "changed": [],
+    "selected_checkpoint_sha256": "b1352f0e2949302bee58a9afa9b759774b30522ef112894086bf7552e55967a4",
+    "installed_copy_identical": true
+  },
+  "no_retraining": true,
+  "no_commit_or_push": true,
+  "commands": {
+    "focused_backend": "cd backend; ../.venv/Scripts/python.exe -m pytest tests/test_ml_api.py -q --basetemp=.test-tmp/phase4-api",
+    "full_backend": "cd backend; ../.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.test-tmp/phase4-full",
+    "frontend_tests": "cd frontend; npm.cmd test",
+    "frontend_build": "cd frontend; npm.cmd run build",
+    "frontend_dependencies": "cd frontend; npm.cmd ls --depth=0",
+    "python_dependencies": ".venv/Scripts/python.exe -m pip check",
+    "browser": ".venv/Scripts/python.exe backend/p2/browser_check.py",
+    "artifact_install": "cd backend; ../.venv/Scripts/python.exe -m p2.install_model p2/runs/phase3/selected/model.pt",
+    "examples": "cd backend; ../.venv/Scripts/python.exe -m p2.gui_examples",
+    "whitespace": "git diff --check"
+  }
+}

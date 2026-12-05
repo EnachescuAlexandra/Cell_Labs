@@ -1,4 +1,4 @@
-"""Regenerate the shared P2/P4 fixture bundle with python -m p1.fixtures OUTPUT."""
+"""Regenerate the shared P2/P4 fixture bundle with python -m experiments.dataset_generation.fixtures OUTPUT."""
 import argparse
 import json
 from collections.abc import Iterator
@@ -11,7 +11,7 @@ from app.datasets.archive import export_dataset, load_dataset
 from app.datasets.generation import initial_grid, trajectory
 from app.models.automaton import AutomatonDefinition
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 # Width, height, probability of ID 0. Other states are equiprobable.
 CASES = {
     "life_sparse": ("game_of_life", 48, 32, 0.98),

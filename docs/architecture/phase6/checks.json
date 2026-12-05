@@ -1,0 +1,44 @@
+{
+  "backend": {
+    "passed": 250,
+    "seconds": 67.55,
+    "command": "cd backend; ../.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.test-tmp/phase6"
+  },
+  "frontend": {
+    "passed": 14,
+    "vitest_seconds": 22.23,
+    "typescript": "passed",
+    "production_build": "passed",
+    "build_seconds": 2.69,
+    "commands": [
+      "npm.cmd test",
+      "npm.cmd run typecheck",
+      "npm.cmd run build",
+      "npm.cmd ls --depth=0"
+    ]
+  },
+  "python_dependencies": "pip check: No broken requirements found",
+  "npm_dependencies": "npm ls --depth=0 passed",
+  "git_diff_check": "passed (line-ending advisory only)",
+  "browser": {
+    "record": "browser/browser.json",
+    "page_errors": [],
+    "curated_predictions": 6,
+    "reviewed_screenshot": "browser/brain-incorrect.png",
+    "manual_interactive_session": false
+  },
+  "preservation": {
+    "moved": 387,
+    "protected_byte_identical": 374,
+    "missing": []
+  },
+  "entrypoints": "entrypoints.json",
+  "ignore_rules": "ignore-check.json",
+  "active_documentation_links": {
+    "checked": 78,
+    "broken": []
+  },
+  "no_model_retraining": true,
+  "no_experiment_regeneration": true,
+  "no_commit_or_push": true
+}

@@ -1,0 +1,113 @@
+{
+  "browser": "Installed Microsoft Edge, headless Playwright",
+  "viewport": [
+    1440,
+    1100
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "checks": [
+    "existing simulator step",
+    "six curated predictions and separate verification",
+    "stale result clearing after edit",
+    "seeded generation",
+    "saved dashboard and plot",
+    "mobile dashboard overflow",
+    "no browser page errors"
+  ],
+  "examples": [
+    {
+      "example": "life-1",
+      "prediction": {
+        "label": 1,
+        "probability": 0.9125140905380249,
+        "automaton": "life",
+        "horizon": 20,
+        "compatible": true,
+        "model_version": "celllab.p2.nn.v3",
+        "threshold": 0.6,
+        "calibrated": false
+      },
+      "truth": 1,
+      "correct": true
+    },
+    {
+      "example": "life-2",
+      "prediction": {
+        "label": 1,
+        "probability": 0.7696601748466492,
+        "automaton": "life",
+        "horizon": 20,
+        "compatible": true,
+        "model_version": "celllab.p2.nn.v3",
+        "threshold": 0.6,
+        "calibrated": false
+      },
+      "truth": 0,
+      "correct": false
+    },
+    {
+      "example": "life-3",
+      "prediction": {
+        "label": 0,
+        "probability": 0.5648889541625977,
+        "automaton": "life",
+        "horizon": 20,
+        "compatible": true,
+        "model_version": "celllab.p2.nn.v3",
+        "threshold": 0.6,
+        "calibrated": false
+      },
+      "truth": 0,
+      "correct": true
+    },
+    {
+      "example": "brain-4",
+      "prediction": {
+        "label": 1,
+        "probability": 0.7761653661727905,
+        "automaton": "brain",
+        "horizon": 20,
+        "compatible": true,
+        "model_version": "celllab.p2.nn.v3",
+        "threshold": 0.6,
+        "calibrated": false
+      },
+      "truth": 1,
+      "correct": true
+    },
+    {
+      "example": "brain-5",
+      "prediction": {
+        "label": 1,
+        "probability": 0.6252472996711731,
+        "automaton": "brain",
+        "horizon": 20,
+        "compatible": true,
+        "model_version": "celllab.p2.nn.v3",
+        "threshold": 0.6,
+        "calibrated": false
+      },
+      "truth": 0,
+      "correct": false
+    },
+    {
+      "example": "brain-6",
+      "prediction": {
+        "label": 0,
+        "probability": 0.49081042408943176,
+        "automaton": "brain",
+        "horizon": 20,
+        "compatible": true,
+        "model_version": "celllab.p2.nn.v3",
+        "threshold": 0.6,
+        "calibrated": false
+      },
+      "truth": 0,
+      "correct": true
+    }
+  ],
+  "errors": []
+}

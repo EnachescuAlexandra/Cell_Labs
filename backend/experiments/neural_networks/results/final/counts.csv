@@ -1,0 +1,13 @@
+automaton,density,split,trajectories,positive,negative
+life,0.05,train,210,197,13
+life,0.05,validation,45,40,5
+life,0.05,test,45,44,1
+life,0.1,train,210,103,107
+life,0.1,validation,45,24,21
+life,0.1,test,45,22,23
+brain,0.05,train,210,145,65
+brain,0.05,validation,45,35,10
+brain,0.05,test,45,34,11
+brain,0.1,train,210,104,106
+brain,0.1,validation,45,20,25
+brain,0.1,test,45,22,23

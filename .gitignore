@@ -47,3 +47,6 @@ node_modules/
 .vite/
 *.tsbuildinfo
 frontend/coverage/
+
+# Locally installed runtime weights; distribution requires a separate team decision.
+/backend/artifacts/ml/

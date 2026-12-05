@@ -1,0 +1,2962 @@
+{
+  "split": "test",
+  "threshold": 0.5,
+  "confusion_matrix_order": "rows=true [0,1], columns=predicted [0,1]",
+  "zero_division": 0,
+  "metrics": {
+    "cnn": {
+      "overall": {
+        "accuracy": 0.7166666666666667,
+        "precision": 0.808695652173913,
+        "recall": 0.7622950819672131,
+        "f1": 0.7848101265822784,
+        "confusion_matrix": [
+          [
+            36,
+            22
+          ],
+          [
+            29,
+            93
+          ]
+        ],
+        "support": {
+          "negative": 58,
+          "positive": 122
+        },
+        "count": 180
+      },
+      "by_automaton": {
+        "life": {
+          "accuracy": 0.8111111111111111,
+          "precision": 0.8656716417910447,
+          "recall": 0.8787878787878788,
+          "f1": 0.8721804511278195,
+          "confusion_matrix": [
+            [
+              15,
+              9
+            ],
+            [
+              8,
+              58
+            ]
+          ],
+          "support": {
+            "negative": 24,
+            "positive": 66
+          },
+          "count": 90
+        },
+        "brain": {
+          "accuracy": 0.6222222222222222,
+          "precision": 0.7291666666666666,
+          "recall": 0.625,
+          "f1": 0.6730769230769231,
+          "confusion_matrix": [
+            [
+              21,
+              13
+            ],
+            [
+              21,
+              35
+            ]
+          ],
+          "support": {
+            "negative": 34,
+            "positive": 56
+          },
+          "count": 90
+        }
+      },
+      "by_density": {
+        "life:0.05": {
+          "accuracy": 0.9777777777777777,
+          "precision": 0.9777777777777777,
+          "recall": 1.0,
+          "f1": 0.9887640449438202,
+          "confusion_matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              44
+            ]
+          ],
+          "support": {
+            "negative": 1,
+            "positive": 44
+          },
+          "count": 45
+        },
+        "life:0.1": {
+          "accuracy": 0.6444444444444445,
+          "precision": 0.6363636363636364,
+          "recall": 0.6363636363636364,
+          "f1": 0.6363636363636364,
+          "confusion_matrix": [
+            [
+              15,
+              8
+            ],
+            [
+              8,
+              14
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        },
+        "brain:0.05": {
+          "accuracy": 0.7333333333333333,
+          "precision": 0.75,
+          "recall": 0.9705882352941176,
+          "f1": 0.8461538461538461,
+          "confusion_matrix": [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              33
+            ]
+          ],
+          "support": {
+            "negative": 11,
+            "positive": 34
+          },
+          "count": 45
+        },
+        "brain:0.1": {
+          "accuracy": 0.5111111111111111,
+          "precision": 0.5,
+          "recall": 0.09090909090909091,
+          "f1": 0.15384615384615385,
+          "confusion_matrix": [
+            [
+              21,
+              2
+            ],
+            [
+              20,
+              2
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        }
+      }
+    },
+    "majority": {
+      "overall": {
+        "accuracy": 0.6777777777777778,
+        "precision": 0.6777777777777778,
+        "recall": 1.0,
+        "f1": 0.8079470198675497,
+        "confusion_matrix": [
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            122
+          ]
+        ],
+        "support": {
+          "negative": 58,
+          "positive": 122
+        },
+        "count": 180
+      },
+      "by_automaton": {
+        "life": {
+          "accuracy": 0.7333333333333333,
+          "precision": 0.7333333333333333,
+          "recall": 1.0,
+          "f1": 0.8461538461538461,
+          "confusion_matrix": [
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              66
+            ]
+          ],
+          "support": {
+            "negative": 24,
+            "positive": 66
+          },
+          "count": 90
+        },
+        "brain": {
+          "accuracy": 0.6222222222222222,
+          "precision": 0.6222222222222222,
+          "recall": 1.0,
+          "f1": 0.7671232876712328,
+          "confusion_matrix": [
+            [
+              0,
+              34
+            ],
+            [
+              0,
+              56
+            ]
+          ],
+          "support": {
+            "negative": 34,
+            "positive": 56
+          },
+          "count": 90
+        }
+      },
+      "by_density": {
+        "life:0.05": {
+          "accuracy": 0.9777777777777777,
+          "precision": 0.9777777777777777,
+          "recall": 1.0,
+          "f1": 0.9887640449438202,
+          "confusion_matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              44
+            ]
+          ],
+          "support": {
+            "negative": 1,
+            "positive": 44
+          },
+          "count": 45
+        },
+        "life:0.1": {
+          "accuracy": 0.4888888888888889,
+          "precision": 0.4888888888888889,
+          "recall": 1.0,
+          "f1": 0.6567164179104478,
+          "confusion_matrix": [
+            [
+              0,
+              23
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        },
+        "brain:0.05": {
+          "accuracy": 0.7555555555555555,
+          "precision": 0.7555555555555555,
+          "recall": 1.0,
+          "f1": 0.8607594936708861,
+          "confusion_matrix": [
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "support": {
+            "negative": 11,
+            "positive": 34
+          },
+          "count": 45
+        },
+        "brain:0.1": {
+          "accuracy": 0.4888888888888889,
+          "precision": 0.4888888888888889,
+          "recall": 1.0,
+          "f1": 0.6567164179104478,
+          "confusion_matrix": [
+            [
+              0,
+              23
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        }
+      }
+    },
+    "identity": {
+      "overall": {
+        "accuracy": 0.6777777777777778,
+        "precision": 0.6777777777777778,
+        "recall": 1.0,
+        "f1": 0.8079470198675497,
+        "confusion_matrix": [
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            122
+          ]
+        ],
+        "support": {
+          "negative": 58,
+          "positive": 122
+        },
+        "count": 180
+      },
+      "by_automaton": {
+        "life": {
+          "accuracy": 0.7333333333333333,
+          "precision": 0.7333333333333333,
+          "recall": 1.0,
+          "f1": 0.8461538461538461,
+          "confusion_matrix": [
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              66
+            ]
+          ],
+          "support": {
+            "negative": 24,
+            "positive": 66
+          },
+          "count": 90
+        },
+        "brain": {
+          "accuracy": 0.6222222222222222,
+          "precision": 0.6222222222222222,
+          "recall": 1.0,
+          "f1": 0.7671232876712328,
+          "confusion_matrix": [
+            [
+              0,
+              34
+            ],
+            [
+              0,
+              56
+            ]
+          ],
+          "support": {
+            "negative": 34,
+            "positive": 56
+          },
+          "count": 90
+        }
+      },
+      "by_density": {
+        "life:0.05": {
+          "accuracy": 0.9777777777777777,
+          "precision": 0.9777777777777777,
+          "recall": 1.0,
+          "f1": 0.9887640449438202,
+          "confusion_matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              44
+            ]
+          ],
+          "support": {
+            "negative": 1,
+            "positive": 44
+          },
+          "count": 45
+        },
+        "life:0.1": {
+          "accuracy": 0.4888888888888889,
+          "precision": 0.4888888888888889,
+          "recall": 1.0,
+          "f1": 0.6567164179104478,
+          "confusion_matrix": [
+            [
+              0,
+              23
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        },
+        "brain:0.05": {
+          "accuracy": 0.7555555555555555,
+          "precision": 0.7555555555555555,
+          "recall": 1.0,
+          "f1": 0.8607594936708861,
+          "confusion_matrix": [
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "support": {
+            "negative": 11,
+            "positive": 34
+          },
+          "count": 45
+        },
+        "brain:0.1": {
+          "accuracy": 0.4888888888888889,
+          "precision": 0.4888888888888889,
+          "recall": 1.0,
+          "f1": 0.6567164179104478,
+          "confusion_matrix": [
+            [
+              0,
+              23
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        }
+      }
+    },
+    "proportions": {
+      "overall": {
+        "accuracy": 0.7611111111111111,
+        "precision": 0.7883211678832117,
+        "recall": 0.8852459016393442,
+        "f1": 0.833976833976834,
+        "confusion_matrix": [
+          [
+            29,
+            29
+          ],
+          [
+            14,
+            108
+          ]
+        ],
+        "support": {
+          "negative": 58,
+          "positive": 122
+        },
+        "count": 180
+      },
+      "by_automaton": {
+        "life": {
+          "accuracy": 0.8111111111111111,
+          "precision": 0.8769230769230769,
+          "recall": 0.8636363636363636,
+          "f1": 0.8702290076335878,
+          "confusion_matrix": [
+            [
+              16,
+              8
+            ],
+            [
+              9,
+              57
+            ]
+          ],
+          "support": {
+            "negative": 24,
+            "positive": 66
+          },
+          "count": 90
+        },
+        "brain": {
+          "accuracy": 0.7111111111111111,
+          "precision": 0.7083333333333334,
+          "recall": 0.9107142857142857,
+          "f1": 0.796875,
+          "confusion_matrix": [
+            [
+              13,
+              21
+            ],
+            [
+              5,
+              51
+            ]
+          ],
+          "support": {
+            "negative": 34,
+            "positive": 56
+          },
+          "count": 90
+        }
+      },
+      "by_density": {
+        "life:0.05": {
+          "accuracy": 0.9777777777777777,
+          "precision": 0.9777777777777777,
+          "recall": 1.0,
+          "f1": 0.9887640449438202,
+          "confusion_matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              44
+            ]
+          ],
+          "support": {
+            "negative": 1,
+            "positive": 44
+          },
+          "count": 45
+        },
+        "life:0.1": {
+          "accuracy": 0.6444444444444445,
+          "precision": 0.65,
+          "recall": 0.5909090909090909,
+          "f1": 0.6190476190476191,
+          "confusion_matrix": [
+            [
+              16,
+              7
+            ],
+            [
+              9,
+              13
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        },
+        "brain:0.05": {
+          "accuracy": 0.7555555555555555,
+          "precision": 0.7555555555555555,
+          "recall": 1.0,
+          "f1": 0.8607594936708861,
+          "confusion_matrix": [
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "support": {
+            "negative": 11,
+            "positive": 34
+          },
+          "count": 45
+        },
+        "brain:0.1": {
+          "accuracy": 0.6666666666666666,
+          "precision": 0.6296296296296297,
+          "recall": 0.7727272727272727,
+          "f1": 0.6938775510204082,
+          "confusion_matrix": [
+            [
+              13,
+              10
+            ],
+            [
+              5,
+              17
+            ]
+          ],
+          "support": {
+            "negative": 23,
+            "positive": 22
+          },
+          "count": 45
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "key": "life_q0.05:218",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9001162052154541,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.851860487197294
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:272",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9133815169334412,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:27",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8219613432884216,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8239327249030037
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:43",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8749890923500061,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:83",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8883228898048401,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:91",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9380566477775574,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8967255104535123
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:229",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9363481402397156,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.922042518342785
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:154",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9208405613899231,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.922042518342785
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:75",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8323151469230652,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9058839148446942
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:285",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8395312428474426,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:89",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8835327625274658,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:246",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9419565200805664,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.922042518342785
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:289",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9424684047698975,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9356240325380023
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:245",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9466060400009155,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.922042518342785
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:162",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8791254758834839,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:5",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9191389679908752,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.922042518342785
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:18",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9462791085243225,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9356240325380023
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:80",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9223573803901672,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9058839148446942
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:226",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9392440915107727,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9143077618645393
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:59",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8852810263633728,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8967255104535123
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:271",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9001049399375916,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:210",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.8850221633911133,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.851860487197294
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.05:232",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8916324973106384,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.922042518342785
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:65",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9416253566741943,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9356240325380023
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:290",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9076350331306458,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8967255104535123
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:71",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8988340497016907,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9143077618645393
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:0",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8775190114974976,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:152",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8916121125221252,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:144",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8927979469299316,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8239327249030037
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:70",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8367477059364319,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:30",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9432452321052551,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9291332329502527
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:57",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9130825400352478,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8967255104535123
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:155",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9269927740097046,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9143077618645393
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:54",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9216105341911316,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9291332329502527
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:64",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9071388840675354,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8967255104535123
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:254",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8469615578651428,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:88",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9302980303764343,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9058839148446942
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:250",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.844961404800415,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:187",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8875797986984253,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.851860487197294
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:220",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9202597141265869,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:195",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9505965709686279,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.9143077618645393
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:95",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9204263091087341,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:118",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9234083294868469,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:67",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8487130999565125,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8760249079276069
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.05:208",
+      "automaton": "life",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9118432998657227,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.8867872825819394
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:137",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4246649444103241,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.42282493743132166
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:237",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.6465562582015991,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.6723956819956334
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:111",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.5335398316383362,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.5761404489437445
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:20",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6721042394638062,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.6010811881182023
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:292",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8655136823654175,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.7920253411963577
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:71",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4524729549884796,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.4737387330715386
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:298",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.49129271507263184,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.499470240842627
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:240",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.39251208305358887,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.26262936703143347
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:113",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4199739396572113,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3979030319744227
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:77",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6811938285827637,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.6493122873900079
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:283",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.3860565721988678,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.4481459609059601
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:272",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6470783948898315,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.5508056870757465
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:224",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4487374424934387,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.4481459609059601
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:24",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.5516712069511414,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.6723956819956334
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:154",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.47189274430274963,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.4481459609059601
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:91",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.45792683959007263,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.42282493743132166
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:149",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.40022432804107666,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3979030319744227
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:95",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4732810854911804,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.5508056870757465
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:11",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.5058664679527283,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.4481459609059601
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:158",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4780243933200836,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.499470240842627
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:103",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7142378687858582,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.7560476679255076
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:169",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.5077074766159058,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3979030319744227
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:269",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.5138128399848938,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.499470240842627
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:42",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.7873238921165466,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.736549082565079
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:54",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.7767809629440308,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.6946741311015832
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:31",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4365299642086029,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3979030319744227
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:245",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7969736456871033,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.736549082565079
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:142",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4206242263317108,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3979030319744227
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:161",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7968418002128601,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.7560476679255076
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:25",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6254062056541443,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.7560476679255076
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:188",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.43623530864715576,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3734994886705494
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:146",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4179748296737671,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3734994886705494
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:290",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.45774948596954346,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.499470240842627
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:52",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.6064749956130981,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.6010811881182023
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:275",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.5773338079452515,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.5761404489437445
+      },
+      "correct": false
+    },
+    {
+      "key": "life_q0.1:65",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6874277591705322,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.5761404489437445
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:195",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4096071124076843,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3497232899408833
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:127",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.5503244400024414,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.5252045549956791
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:101",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.3843769133090973,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.19085903846521943
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:280",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4031793773174286,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.26262936703143347
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:97",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6981453895568848,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.6723956819956334
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:17",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.3934078812599182,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.42282493743132166
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:248",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4189060628414154,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.3734994886705494
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:115",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.40028759837150574,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.22471592885493286
+      },
+      "correct": true
+    },
+    {
+      "key": "life_q0.1:288",
+      "automaton": "life",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.5674325227737427,
+        "majority": 0.6535714285714286,
+        "identity": 0.7142857142857143,
+        "proportions": 0.5508056870757465
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:259",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7922013998031616,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7437607191929659
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:70",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8906360864639282,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7813284540792955
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:247",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7966448664665222,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7805708121377793
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:9",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.725837230682373,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5354269740576614
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:238",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7072372436523438,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.8556574579535238
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:140",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7866948246955872,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7807224913606513
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:53",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8671452403068542,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7633777132899946
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:109",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7697966694831848,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7020135634660147
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:12",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7775432467460632,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7805708121377793
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:173",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6402289867401123,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6798312027607926
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:210",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6887217164039612,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7427465287576753
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:59",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6402291059494019,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6100377663114757
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:298",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.6453558802604675,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7430848835807157
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:223",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8634697794914246,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7630575621664226
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:100",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.6779084801673889,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.633427822829623
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:51",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.7401519417762756,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6578024680310557
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:213",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.9163971543312073,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.8147600946025949
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:178",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8590908646583557,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7810256235608513
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:255",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6846758127212524,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6566051367692687
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:196",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7002138495445251,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7227524481416447
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:164",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8339440226554871,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7978490066884734
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:112",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.8011901378631592,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7236390439693385
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:1",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8928017616271973,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7982772605857514
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:289",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.7184843420982361,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6798312027607926
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:54",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7574954628944397,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7020135634660147
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:240",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7674831748008728,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7625767757544217
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:154",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.773726761341095,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.8134194880549568
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:252",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6513832211494446,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6570044694186735
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:163",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8219939470291138,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7440981996757403
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:80",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8425509929656982,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6806019116102221
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:24",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.727264404296875,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7229299075053778
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:66",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4808230400085449,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7612913969971283
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:11",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.696076512336731,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7628973746486175
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:29",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.783014178276062,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7238161526978857
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:39",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7384102940559387,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.702198827708537
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:143",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.8429242968559265,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7234618650579516
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:172",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.5945647954940796,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6794454796144278
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.05:134",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6480425596237183,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7012718437246999
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:286",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7986236810684204,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7975631271780074
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:92",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7674673795700073,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7023840255997083
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:67",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6889984011650085,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7430848835807157
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:165",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8443379402160645,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7805708121377793
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:79",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.8385892510414124,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7979918333663758
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:23",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6439525485038757,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7430848835807157
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.05:88",
+      "automaton": "brain",
+      "density": 0.05,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.7241482138633728,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7620953179290765
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:70",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4464777112007141,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.38043409372036
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:220",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.3644593060016632,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5044159290625729
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:285",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.42889338731765747,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.7209740068223659
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:102",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.421013742685318,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5327819945990917
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:135",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.44133707880973816,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5576627501783656
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:290",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.42204347252845764,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.24897783963722936
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:165",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.5114299058914185,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5589733486101295
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:274",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.39995118975639343,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.4300467142627508
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:280",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.42733219265937805,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5059658809900037
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:94",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4458513855934143,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6317808631632309
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:151",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4569832682609558,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.48110525315164293
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:256",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4139333665370941,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.3546409499701895
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:196",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.3971613943576813,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.3793907349825766
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:254",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.3928258717060089,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5563513482099832
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:90",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.38749992847442627,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.530355806654826
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:204",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.48637303709983826,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5316793671406094
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:46",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.3999428153038025,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.4543607161748344
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:265",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.38439038395881653,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.40329137592446673
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:298",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.5233108401298523,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.4306981685891957
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:184",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.3958209455013275,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.4802207952303234
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:139",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.43924739956855774,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.3572808271247725
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:83",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.40202274918556213,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5321204558565226
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:99",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4120006263256073,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6309562267165791
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:247",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4081742465496063,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5057444656117842
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:289",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.39641064405441284,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5055230479802761
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:38",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.39885884523391724,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5055230479802761
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:224",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.46273255348205566,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5831189716154331
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:248",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4662330150604248,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5332229565434263
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:284",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4391234219074249,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.6066610301424487
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:50",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.366000771522522,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.4780102048226541
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:249",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.41322633624076843,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.3789737029520521
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:231",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.6266592741012573,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5072943210782117
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:97",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4105061888694763,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5318999177303565
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:243",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4052688479423523,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5572257045927166
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:108",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4132309854030609,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5055230479802761
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:281",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.41742607951164246,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5572257045927166
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:188",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4116668701171875,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.40435763793858936
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:67",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.41652393341064453,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.30995758278526236
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:75",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.42962759733200073,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5574442385046638
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:271",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.41518011689186096,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.402652056361416
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:100",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.4812069833278656,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.43026383890593
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:257",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 1,
+      "probabilities": {
+        "cnn": 0.40184763073921204,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5824728510310409
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:261",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.6206555366516113,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.5345455282222041
+      },
+      "correct": false
+    },
+    {
+      "key": "brain_q0.1:264",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.415833055973053,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.4039310241674245
+      },
+      "correct": true
+    },
+    {
+      "key": "brain_q0.1:98",
+      "automaton": "brain",
+      "density": 0.1,
+      "label": 0,
+      "probabilities": {
+        "cnn": 0.4084813892841339,
+        "majority": 0.6535714285714286,
+        "identity": 0.5928571428571429,
+        "proportions": 0.581826447178262
+      },
+      "correct": true
+    }
+  ]
+}

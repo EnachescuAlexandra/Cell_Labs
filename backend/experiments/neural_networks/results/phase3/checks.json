@@ -1,0 +1,27 @@
+{
+  "cwd": "backend",
+  "checks": [
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-compat -q tests/test_ml_experiment.py tests/test_ml_preprocessing.py", "passed": 24, "seconds": 26.78},
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-new -q tests/test_ml_phase3.py", "passed": 11, "seconds": 30.02},
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-ml -q tests/test_ml_preprocessing.py tests/test_ml_experiment.py tests/test_ml_phase3.py", "passed": 35, "seconds": 34.88},
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-p1 -q tests/test_p1_representation.py tests/test_p1_datasets.py tests/test_p1_l11.py", "passed": 86, "seconds": 9.48},
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-full -q", "passed": 228, "seconds": 48.77},
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-final-full -q", "passed": 228, "seconds": 48.39},
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-run-names -q tests/test_ml_phase3.py", "passed": 12, "seconds": 23.17},
+    {"command": "..\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider --basetemp=.test-tmp/phase3-final-verified -q", "passed": 229, "seconds": 59.07}
+  ],
+  "experiment_commands": [
+    "..\\.venv\\Scripts\\python.exe -B -m p2.phase3_data",
+    "..\\.venv\\Scripts\\python.exe -B -m p2.phase3_train",
+    "..\\.venv\\Scripts\\python.exe -B -m p2.phase3_evaluate",
+    "..\\.venv\\Scripts\\python.exe -B -m p2.phase3_report",
+    "..\\.venv\\Scripts\\python.exe -B -m p2.phase3_verify",
+    "..\\.venv\\Scripts\\python.exe -B -m app.ml.predict p2/runs/phase3/selected/model.pt p2/results/nn_seed42/demo_input.json",
+    "..\\.venv\\Scripts\\python.exe -B -m p2.demo --checkpoint p2/runs/phase3/selected/model.pt"
+  ],
+  "test_failures": 0,
+  "dependency_check": "No broken requirements found",
+  "git_diff_check": "passed",
+  "nonessential_diagnostic_failure": "Get-CimInstance Win32_Processor returned Access denied; processor identifier and logical CPU count obtained through Python instead.",
+  "no_commit_or_push": true
+}

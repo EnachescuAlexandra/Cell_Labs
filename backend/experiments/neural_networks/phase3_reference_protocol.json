@@ -1,0 +1,9 @@
+{
+  "version": "celllab.p2.phase3.reference.v1",
+  "role": "evaluation only, no effect on architecture/threshold/seed selection",
+  "frozen_before_held_out_predictions": true,
+  "reference_checkpoint": "p2/runs/seed42/model.pt",
+  "reference_sha256": "2e1f98f68746bc6ee03761e114fea9ce342a8be7c4f87ec6a724b4d1ac15c51d",
+  "reference_threshold": 0.5,
+  "comparison": "evaluate preserved Phase 2 seed-42 checkpoint on both fresh held-out cohorts; also report expanded-data original CNN at fixed 0.5 to separate threshold effects; identical evaluation inputs but distinct randomly generated training sets, so not an isolated causal proof of sample-size benefit"
+}

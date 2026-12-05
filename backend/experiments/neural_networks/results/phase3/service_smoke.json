@@ -1,0 +1,51 @@
+{
+  "capabilities": {
+    "model_version": "celllab.p2.nn.v3",
+    "architecture": "hybrid",
+    "automata": [
+      "life",
+      "brain"
+    ],
+    "grid_dimensions": [
+      20,
+      20
+    ],
+    "horizon": 20,
+    "state_maps": {
+      "life": {
+        "DEAD": 0,
+        "ALIVE": 1
+      },
+      "brain": {
+        "OFF": 0,
+        "FIRING": 1,
+        "DYING": 2
+      }
+    },
+    "definition_hashes": {
+      "life": "9d83c42733ad8e0ad998465f7efa73ebf245261cd28bd5c6d586786a7ad17592",
+      "brain": "2b44572e1b4f64db1cff267d131728455132a8179a23591119c65ff60b180cad"
+    },
+    "threshold": 0.6,
+    "probabilities": "uncalibrated model estimates, not guaranteed confidence"
+  },
+  "compatibility": {
+    "compatible": true,
+    "reason": "supported model inputs"
+  },
+  "prediction": {
+    "label": 0,
+    "probability": 0.42216530442237854,
+    "automaton": "brain",
+    "horizon": 20,
+    "compatible": true,
+    "model_version": "celllab.p2.nn.v3",
+    "threshold": 0.6,
+    "calibrated": false
+  },
+  "unsupported_horizon": {
+    "compatible": false,
+    "reason": "unsupported prediction horizon; this model requires N=20"
+  },
+  "dashboard_version": "celllab.p2.dashboard.v1"
+}
