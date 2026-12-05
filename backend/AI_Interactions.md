@@ -316,3 +316,25 @@ Nu este necesar un document separat pentru fiecare modul. Interacțiunile cu asi
 ---
 
 **Note:** This document is a condensed, reconstructed record of the development conversation. Code excerpts are representative of the discussed implementation; some user questions and assistant explanations have been reformulated for clarity. It is not a verbatim chat export.
+
+---
+
+## P1 – D3 (L11) – Dataset și reprezentări numerice
+
+**AI Assistant:** Codex (OpenAI)
+
+### 1. Cerințe și implementare
+
+**User:** A solicitat implementarea contribuției P1 conform celor 23 de secțiuni din `P1_REQUIREMENTS.md`: date reproductibile pentru P2, reprezentări reversibile și fixture-uri comune pentru P4, cu reutilizarea motorului L6.
+
+**Codex:** A implementat generatorul și loaderul, apoi a completat exportul după verificarea specificației integrale. Generatorul atribuie câte un seed fiecărei traiectorii și folosește `next_generation()` pentru fiecare pas. Împarte traiectoriile înainte de formarea perechilor de generații consecutive și verifică absența ID-urilor și a grilelor inițiale comune între subseturi. Demonstrația Game of Life cuprinde 20 de traiectorii și 120 de perechi, distribuite în arhivele train, validation și test (84, 18 și 18 perechi). Metadatele păstrează parametrii de reproducere.
+
+### 2. Reprezentări și evaluare
+
+**Codex:** A implementat un mapping comun în ordinea stărilor din definiție. Formatul dense păstrează matricea de ID-uri unsigned, sparse reține pozițiile și valorile diferite de ID 0, iar packed împachetează fiecare ID în numărul minim de biți. A verificat reconstrucția exactă și a măsurat dimensiunea datelor și timpii de codificare și decodificare pe aceleași 175 de cadre, în zece scenarii și cu 15 repetări. Rezultatele sunt disponibile în [tabelul comparativ](p1/BENCHMARK.md) și în [fișierul CSV](p1/benchmark.csv).
+
+### 3. Testare și compatibilitate NumPy
+
+**User:** A raportat că verificarea independentă cu NumPy 2.3.5 a trecut 131 din 132 de teste. Testul de reproductibilitate compara inclusiv versiunea NumPy din metadatele demonstrației, generată cu 2.5.4.
+
+**Codex:** Înaintea acestei verificări, suita locală trecuse integral (85 de cazuri P1 și 47 de regresie). La solicitarea utilizatorului, Codex a exclus `numpy_version` din comparația semantică și a verificat separat versiunea documentată în demonstrație și versiunea utilizată la regenerare. A păstrat verificările array-urilor, seed-urilor și subseturilor. După ajustare a rulat numai testul modificat, care a trecut local (`1 passed`).
