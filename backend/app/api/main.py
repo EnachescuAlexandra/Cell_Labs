@@ -15,6 +15,7 @@ from app.storage.experiment_storage import load_experiment, save_experiment
 from app.storage.json_storage import DEFAULT_SAVE_DIR, load_transition, save_transition
 from app.validators.validation_service import validate_configuration
 from app.api.ml import router as ml_router, MLRuntime
+from app.api.questions import router as questions_router
 
 AUTOMATA_DIR = Path(__file__).resolve().parents[2] / 'automata'
 BUILTINS = ('game_of_life', 'brians_brain', 'forest_fire', 'cyclic_automaton', 'crystal_growth')
@@ -55,6 +56,7 @@ def create_app(save_dir: Path = DEFAULT_SAVE_DIR) -> FastAPI:
     app = FastAPI(title='CelLab L6', version='1.0')
     app.state.ml_runtime = MLRuntime()
     app.include_router(ml_router)
+    app.include_router(questions_router)
     app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
 
     @app.exception_handler(RequestValidationError)
