@@ -1,0 +1,20 @@
+.questions-workspace{display:grid;grid-template-columns:280px minmax(320px,1fr);gap:20px;align-items:start}
+.target-grid{max-width:240px;margin:10px 0 14px}
+.target-grid .grid{width:100%}
+.target-grid .grid-cell,.answer-grid .grid>div{border:0;padding:0;border-radius:0;min-width:0;min-height:0;aspect-ratio:1}
+.target-actions{display:flex;gap:6px;flex-wrap:wrap}
+.question-list{list-style:none;padding:0;margin:20px 0 0}
+.question{border:1px solid #e3eaf0;border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.question-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}
+.question-head button{white-space:nowrap}
+.answer{margin-top:12px;border-top:1px solid #edf1f5;padding-top:12px;font-size:12px}
+.answer p{margin:8px 0}
+.answer dl{margin:10px 0;grid-template-columns:auto 1fr;gap:6px 18px}
+.answer dd{text-transform:none}
+.answer-grid{max-width:200px}
+.answer-grid .grid{width:100%}
+.status{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:12px;border:1px solid}
+.status-FOUND{color:#34835d;background:#f1faf4;border-color:#c9e6d8}
+.status-PROVEN_NO{color:#a44331;background:#fff2ef;border-color:#f1cfc6}
+.status-UNKNOWN{color:#8a6a1c;background:#fff8e6;border-color:#f0dfb0}
+@media(max-width:900px){.questions-workspace{grid-template-columns:1fr}}

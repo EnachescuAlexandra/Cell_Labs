@@ -3,9 +3,10 @@ import {api, type Config, type Result, type Grid, type Definition} from './api';
 import './style.css';
 import {Grid as GridView, color} from './Grid';
 import {NeuralNetwork} from './ml/NeuralNetwork';
+import {Questions} from './questions/Questions';
 
 export function App(){
- const [section,setSection]=useState<'simulation'|'ml'>('simulation');
+ const [section,setSection]=useState<'simulation'|'ml'|'questions'>('simulation');
  const [automata,setAutomata]=useState<(Definition&{id:string})[]>([]),[online,setOnline]=useState(false);
  const [config,setConfig]=useState<Config|null>(null),[frames,setFrames]=useState<Record<number,Grid>>({}),[index,setIndex]=useState(0),[end,setEnd]=useState(0);
  const [busy,setBusy]=useState(false),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(700),[count,setCount]=useState(10),[retain,setRetain]=useState(true);
@@ -24,8 +25,8 @@ export function App(){
  return <><header><a className="brand" href="/">▦ <span>CelLab<small>CELLULAR AUTOMATA LABORATORY</small></span></a><div className="header-right"><span>L6 / Interactive experiments</span><span className={'connection '+(online?'connected':'')}>{online?'API connected':'API unavailable'}</span></div></header>
  <main><div className="intro"><div><p className="eyebrow">EXPLORE · SIMULATE · OBSERVE</p><h1>A small world. Evolving rules.</h1><p>Explore cellular systems, one generation at a time.</p></div><span className="badge">Python engine · React interface</span></div>
  {error&&<div role="alert" className="notice error">{error}</div>}{message&&<div role="status" className="notice">{message}</div>}
- <nav className="section-nav" aria-label="Laboratory section"><button className={section==='simulation'?'primary':''} onClick={()=>setSection('simulation')}>Simulation</button><button className={section==='ml'?'primary':''} onClick={()=>{setPlaying(false);setSection('ml');}}>Neural Network</button></nav>
- {section==='ml'?<NeuralNetwork simulationConfig={config}/>:<><div className="workspace"><aside className="panel"><p className="eyebrow">01 / CONFIGURATION</p><h2>Your automaton</h2><label>Built-in system<select aria-label="Automaton" disabled={busy} value={automata.find(a=>a.name===config?.automaton.name)?.id??''} onChange={e=>void load(e.target.value)}><option value="" disabled>Select a system</option>{automata.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+ <nav className="section-nav" aria-label="Laboratory section"><button className={section==='simulation'?'primary':''} onClick={()=>setSection('simulation')}>Simulation</button><button className={section==='ml'?'primary':''} onClick={()=>{setPlaying(false);setSection('ml');}}>Neural Network</button><button className={section==='questions'?'primary':''} onClick={()=>{setPlaying(false);setSection('questions');}}>Questions Q1–Q5</button></nav>
+ {section==='ml'?<NeuralNetwork simulationConfig={config}/>:section==='questions'?<Questions config={config} currentGrid={grid} currentGeneration={index}/>:<><div className="workspace"><aside className="panel"><p className="eyebrow">01 / CONFIGURATION</p><h2>Your automaton</h2><label>Built-in system<select aria-label="Automaton" disabled={busy} value={automata.find(a=>a.name===config?.automaton.name)?.id??''} onChange={e=>void load(e.target.value)}><option value="" disabled>Select a system</option>{automata.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
  <p className="description">{config?.automaton.name==='Game of Life'?'Watch simple local rules create oscillators and emerging patterns.':'A deterministic cellular system defined by JSON states and neighbor-count rules.'}</p>
  <dl><dt>Neighborhood</dt><dd>{config?.automaton.neighborhood.replace('_',' ')??'—'}</dd><dt>Dimensions</dt><dd>{config?`${config.automaton.width} × ${config.automaton.height}`:'—'}</dd><dt>Boundary</dt><dd>Fixed</dd><dt>Transition rules</dt><dd>{config?.automaton.rules.length??'—'}</dd></dl>
  <button disabled={busy} onClick={()=>file.current?.click()}>↑ Load custom JSON</button><input ref={file} type="file" accept=".json,application/json" hidden onChange={e=>{const selected=e.target.files?.[0];e.target.value='';if(selected){setPlaying(false);void task(async()=>api<Config>('/configurations/validate',JSON.parse(await selected.text())),c=>{install(c);setMessage('Custom configuration validated and loaded.');});}}}/><p className="hint">Compatible definitions are validated by the Python backend before loading.</p>
