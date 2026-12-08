@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>CellLab · P4 Compression Lab</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#163544;background:#f3f6f9;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}.wrapper{max-width:1280px;margin:0 auto;padding:32px 28px 75px}
+    a{color:#147f92;text-decoration:none}a:hover{text-decoration:underline}
+    header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:26px}
+    .eyebrow{font-size:11px;letter-spacing:1.75px;font-weight:800;text-transform:uppercase;color:#238495;margin-bottom:10px}
+    h1{font-size:30px;letter-spacing:-.9px;line-height:1.12;margin:0 0 11px}p{line-height:1.65}h2{font-size:18px;margin:0 0 7px;letter-spacing:-.3px}h3{font-size:14px;margin:0 0 12px}
+    .muted{color:#738998;font-size:12px;line-height:1.6}.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .nav a,.tag{font-size:12px;padding:10px 13px;border:1px solid #d6e0e7;background:white;color:#315467;border-radius:6px;white-space:nowrap}
+    .tag{background:#e8f4f4;color:#107582;border-color:#cfe7e7;font-weight:700}
+    .metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+    .metric{border:1px solid #dce5eb;background:#fff;border-radius:11px;padding:20px;box-shadow:0 2px 8px #18394a05}
+    .metric strong{display:block;font-size:25px;line-height:1.2;color:#123543;margin:7px 0 4px;letter-spacing:-.5px}
+    .layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+    .panel{border:1px solid #dce5eb;border-radius:12px;background:#fff;padding:22px;box-shadow:0 2px 8px #18394a05}
+    .sidebar{display:flex;flex-direction:column;gap:16px}.label{display:block;font-size:11px;font-weight:700;color:#31596a;margin:15px 0 7px}
+    select,input[type=number],input[type=file]{width:100%;padding:11px 12px;border:1px solid #d4dfe8;background:#fbfcfe;border-radius:6px;font:inherit;font-size:12px;color:#234357;min-width:0}
+    input[type=file]{padding:10px 7px}button{border:1px solid #d5e0e6;border-radius:7px;padding:12px 14px;background:#fff;color:#245465;cursor:pointer;font:inherit;font-size:12px;font-weight:700;transition:background .12s}
+    button:hover{background:#eef6f7}button:disabled{opacity:.55;cursor:not-allowed}button.primary{background:#118496;border-color:#118496;color:#fff}button.primary:hover{background:#0d7181}
+    button.full{width:100%;margin-top:14px}.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.button-row button{flex:1}
+    .content{display:flex;flex-direction:column;gap:16px}.content-header{display:flex;justify-content:space-between;gap:16px;align-items:center}.status{border:1px solid #cae7dd;background:#eef9f4;color:#226c5c;border-radius:7px;padding:12px 15px;font-size:12px;line-height:1.55}.status.error{background:#fff1ef;border-color:#f5d2cd;color:#a74130}
+    .preview{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;margin-top:18px;align-items:stretch}
+    .grid-container{border-radius:8px;background:#f4f7fa;border:1px solid #e3eaf0;min-height:300px;display:grid;place-items:center;padding:18px;overflow:auto}
+    .cells{display:grid;gap:2px;width:min(100%,520px);aspect-ratio:var(--ratio);margin:auto}.cell{border-radius:1px;background:#dfe7ed;min-width:1px;min-height:1px}
+    .legend{border-left:1px solid #e8edf0;padding-left:18px}.legend-item{display:flex;gap:9px;align-items:center;justify-content:space-between;margin:9px 0;font-size:12px;min-width:0}
+    .legend-item span:first-child{display:flex;align-items:center;gap:7px;min-width:0;word-break:break-word}.swatch{flex:none;width:12px;height:12px;border-radius:3px}.counter{font-weight:750;color:#234c60}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:15px;border-top:1px solid #edf1f4}
+    .toolbar input{width:100%;accent-color:#118496}.toolbar .small{min-width:45px;text-align:right;font-size:12px;font-weight:700}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#718795;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:11px 10px;border-bottom:1px solid #e0e9ed}td{padding:10px;border-bottom:1px solid #edf1f4}tr:last-child td{border-bottom:0}tr.best{background:#eff9f7}tr td:nth-child(n+2),tr th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+    .results-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.bars{margin-top:14px}.bar-row{display:grid;grid-template-columns:102px 1fr 70px;gap:9px;align-items:center;margin-bottom:13px;font-size:12px}.bar-track{height:13px;background:#eef3f6;border-radius:3px;overflow:hidden}.bar-fill{height:100%;background:#3595a2;border-radius:3px}.bar-row:first-child .bar-fill{background:#163b54}.badge{display:inline-flex;font-size:10px;padding:4px 7px;border-radius:12px;background:#d7f0e9;color:#22765c;font-weight:700;margin-left:7px}
+    .info-box{border-radius:7px;background:#f4f8fa;padding:15px;color:#58717f;font-size:12px;line-height:1.7}.p1-info{margin-top:15px}
+    code{background:#eef3f6;color:#255365;padding:2px 5px;border-radius:3px;font-size:11px}footer{margin-top:28px;color:#77919f;font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:1020px){.results-grid{grid-template-columns:1fr}.preview{grid-template-columns:1fr}.legend{border-left:0;border-top:1px solid #edf1f4;padding:12px 0 0}}
+    @media(max-width:760px){.wrapper{padding:20px 14px 40px}.layout{grid-template-columns:1fr}.metric-row{grid-template-columns:repeat(2,1fr)}header{flex-direction:column}.nav{justify-content:flex-start}.panel{padding:16px}.grid-container{min-height:220px}h1{font-size:26px}}
+  </style>
+</head>
+<body><div class="wrapper">
+  <header>
+    <div><div class="eyebrow">CellLab / Deliverable 3 / Person 4</div><h1>Compression Lab</h1>
+      <div class="muted">A lossless, independent extension for cellular history storage. P1 datasets and the original simulator remain unchanged.</div></div>
+    <div class="nav"><span class="tag">P4 · Independent module</span><a href="http://localhost:5173/" target="_blank" rel="noreferrer">Main CellLab</a><a href="/docs" target="_blank">P4 API Docs</a></div>
+  </header>
+  <div class="metric-row"><div class="metric"><div class="eyebrow">Compression methods</div><strong>7</strong><div class="muted">Including raw baseline</div></div>
+    <div class="metric"><div class="eyebrow">P1 test scenarios</div><strong>10</strong><div class="muted">Real and reference histories</div></div>
+    <div class="metric"><div class="eyebrow">Integrity</div><strong>SHA-256</strong><div class="muted">Exact round-trip enforced</div></div>
+    <div class="metric"><div class="eyebrow">Original files changed</div><strong>0</strong><div class="muted">New P4 files only</div></div></div>
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel"><div class="eyebrow">01 / Select experiment</div><h2>History source</h2>
+        <label class="label" for="case">Built-in P1 scenario</label><select id="case"></select>
+        <div class="muted" id="case-description" style="margin-top:9px"></div>
+        <label class="label" for="codec">Codec to export</label><select id="codec">
+          <option value="rle">RLE — consecutive sequences</option><option value="huffman">Huffman — frequency codes</option><option value="lz77">LZ77 — sequence references</option>
+          <option value="delta">Delta — only changed cells</option><option value="delta_ref" selected>Delta + historical references</option><option value="deflate">DEFLATE (LZ77 + Huffman)</option><option value="raw">Raw baseline (no compression)</option></select>
+        <label class="label" for="interval">Keyframe interval for Delta</label><input id="interval" type="number" min="1" max="10000" value="20"/>
+        <button id="compare" class="primary full">Run comparison on this history</button>
+        <button id="download" class="full">Download .clp4 archive</button>
+      </section>
+      <section class="panel"><div class="eyebrow">02 / Bring your own data</div><h2>Import and verify</h2>
+        <label class="label" for="record-file">Existing automaton / saved experiment JSON</label><input id="record-file" type="file" accept=".json,application/json"/>
+        <label class="label" for="steps">Generations if JSON has no saved history</label><input id="steps" type="number" min="0" max="200" value="5"/>
+        <button id="compare-record" class="full">Analyze uploaded JSON</button>
+        <button id="download-record" class="full">Export JSON as .clp4</button>
+        <div style="border-top:1px solid #e3eaf0;margin-top:17px;padding-top:2px">
+          <label class="label" for="archive-file">Verify an existing .clp4 archive</label><input id="archive-file" type="file" accept=".clp4,application/octet-stream"/>
+          <button id="inspect" class="full">Import & verify round-trip</button>
+        </div>
+      </section>
+    </aside>
+    <div class="content">
+      <div id="status" class="status">Choose an example and run a comparison. Every compressed archive is decoded and checked against the original before results appear.</div>
+      <section class="panel"><div class="content-header"><div><div class="eyebrow">03 / Cellular history</div><h2 id="history-title">Selected generation</h2></div><span class="tag" id="generation">Generation 0</span></div>
+        <div class="preview"><div class="grid-container"><div id="cells" class="cells"></div></div>
+          <div class="legend"><h3>State counts</h3><div id="legend-items"></div><div class="info-box" id="history-metadata" style="margin-top:20px">Loading example …</div></div></div>
+        <div class="toolbar"><span class="muted">G0</span><input type="range" id="time" min="0" max="4" value="0"/><span class="small" id="max-time">G4</span></div>
+      </section>
+      <div class="results-grid">
+        <section class="panel"><div class="eyebrow">04 / Benchmark</div><h2>Real serialized sizes</h2>
+          <p class="muted" style="margin:0 0 12px">Includes the complete P4 header, state mapping and compressed payload. Smaller is better.</p>
+          <div class="bars" id="bars"><div class="muted">Run a comparison to see results.</div></div>
+          <div class="table-wrap"><table><thead><tr><th>Codec</th><th>Bytes</th><th>Saved</th><th>Encode ms</th><th>Decode ms</th></tr></thead><tbody id="results-body"></tbody></table></div>
+        </section>
+        <section class="panel"><div class="eyebrow">05 / P1 integration</div><h2>Existing representations</h2>
+          <p class="muted">P1's dense, sparse and bit-packed implementations are imported directly, never reimplemented.</p>
+          <div class="table-wrap"><table><thead><tr><th>Representation</th><th>Bytes*</th></tr></thead><tbody id="p1-body"></tbody></table></div>
+          <div class="info-box p1-info">* P1 values use its published <code>header + buffers</code> contract, not the CLP4 container; compare footprints with that difference in mind.</div>
+          <h3 style="margin-top:24px">What each codec does</h3><div class="info-box" id="method-detail">Select a codec to read its explanation.</div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><span>CellLab · Person 4 · Self-contained lossless archive (.clp4 v1)</span><span>Original backend, React, dataset, NN and questions modules unchanged</span></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const palette=['#dee7ee','#128497','#e7ac4e','#d95f51','#7b6dc4','#4d9d77','#9b6f4a','#d976a6','#a2bb5c'];
+const explanations={raw:'Raw stores all numeric frames in row-major order. This baseline measures complete archive overhead.',rle:'Run-Length Encoding stores a (symbol, number of consecutive occurrences) pair for each run across flattened history.',huffman:'Canonical Huffman codes frequent state IDs with fewer bits. The archive stores code lengths needed for exact reconstruction.',lz77:'A dictionary/LZ77-style tokenizer detects repeated subsequences and stores their distance back and length instead of literal symbols.',delta:'Delta Encoding stores full keyframes occasionally and only (position, new ID) changes for intermediate frames.',delta_ref:'Delta + references adds pointers to previously identical generations; the pointer records how many steps back to retrieve the frame.',deflate:'Standard library zlib uses DEFLATE (LZ77 + Huffman coding) as a production reference method.'};
+let currentCase='blinker', currentFrames=5, currentStates=['DEAD','ALIVE'], currentRecord=null, inCustom=false;
+const setStatus=(msg,error=false)=>{const box=$('status');box.textContent=msg;box.classList.toggle('error',error)};
+function color(i){return palette[i%palette.length]}
+function showGrid(grid,states,generation,total,automaton){
+  if(!grid?.length||!grid[0]?.length)return;
+  const h=grid.length,w=grid[0].length,board=$('cells');
+  board.replaceChildren();board.style.gridTemplateColumns=`repeat(${w},minmax(0,1fr))`;board.style.setProperty('--ratio',`${w}/${h}`);
+  const counts=Array(states.length).fill(0),part=document.createDocumentFragment();
+  for(const row of grid)for(const id of row){counts[id]++;const node=document.createElement('div');node.className='cell';node.style.background=color(id);node.title=`${states[id]} (${id})`;part.appendChild(node)}
+  board.appendChild(part);
+  $('history-title').textContent=automaton;
+  $('generation').textContent=`Generation ${generation}`;
+  $('legend-items').innerHTML='';
+  states.forEach((s,i)=>{const div=document.createElement('div');div.className='legend-item';const left=document.createElement('span');const sw=document.createElement('i');sw.className='swatch';sw.style.background=color(i);left.append(sw,document.createTextNode(`${i}: ${s}`));const val=document.createElement('span');val.className='counter';val.textContent=counts[i];div.append(left,val);$('legend-items').append(div)});
+  $('history-metadata').textContent=`${h} × ${w} cells · ${total} consecutive frames · ${states.length} possible states. All numeric IDs follow P1's original state order.`;
+}
+function renderResults(data){
+  const rows=[...data.results].sort((a,b)=>a.bytes-b.bytes),maximum=Math.max(...rows.map(x=>x.bytes));
+  $('results-body').replaceChildren();$('bars').replaceChildren();
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');if(!i)tr.className='best';
+    const values=[r.codec,r.bytes.toLocaleString('en-US'),`${r.saved_percent}%`,r.encode_ms.toFixed(3),r.decode_ms.toFixed(3)];
+    values.forEach((value,j)=>{const td=document.createElement('td');td.textContent=value;if(j===0&&!i){const badge=document.createElement('span');badge.className='badge';badge.textContent='smallest';td.append(badge)}tr.append(td)});
+    $('results-body').append(tr);
+    const line=document.createElement('div');line.className='bar-row';
+    const label=document.createElement('span');label.textContent=r.codec;
+    const track=document.createElement('div');track.className='bar-track';const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=`${100*r.bytes/maximum}%`;track.append(fill);
+    const bytes=document.createElement('span');bytes.textContent=`${r.bytes.toLocaleString('en-US')} B`;line.append(label,track,bytes);$('bars').append(line);
+  });
+  $('p1-body').replaceChildren();(data.p1_representations||[]).forEach(p=>{const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=p.representation;const b=document.createElement('td');b.textContent=p.bytes.toLocaleString('en-US');tr.append(a,b);$('p1-body').append(tr)});
+}
+async function request(path,options){const res=await fetch(path,options);if(!res.ok){let detail;try{const data=await res.json();detail=typeof data.detail==='string'?data.detail:JSON.stringify(data.detail)}catch{detail=await res.text()}throw Error(`${res.status}: ${detail||res.statusText}`)}return res}
+const jsonPost=(body)=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const selection=()=>({case:currentCase,keyframe_interval:Number($('interval').value)||20,repeats:1});
+async function loadExamples(){const data=await(await request('/api/examples')).json();for(const d of data){const option=document.createElement('option');option.value=d.name;option.textContent=`${d.name} · ${d.frames} frames`;if(d.name==='blinker')option.selected=true;$('case').append(option)}await loadExample('blinker')}
+async function loadExample(name,index=0){inCustom=false;currentCase=name;const data=await(await request(`/api/example/${encodeURIComponent(name)}?generation=${index}`)).json();currentFrames=data.frames;currentStates=data.states;
+  $('time').max=data.frames-1;$('time').value=index;$('max-time').textContent=`G${data.frames-1}`;
+  $('case-description').textContent=`${data.automaton} · ${data.shape.join(' × ')} · ${data.frames} frames`;
+  showGrid(data.grid,data.states,index,data.frames,data.automaton);
+}
+async function compare(){try{setStatus('Running all seven codecs and verifying exact decoding …');$('compare').disabled=true;const data=await(await request('/api/compare',jsonPost(selection()))).json();renderResults(data);setStatus(`Verified 7/7 exact round-trips for ${data.example.name} · ${data.example.frames} frames. All sizes include metadata.`)}catch(e){setStatus(e.message,true)}finally{$('compare').disabled=false}}
+async function saveBlob(response,name){const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+async function downloadExample(){try{const codec=$('codec').value;const res=await request(`/api/download/${encodeURIComponent(currentCase)}/${encodeURIComponent(codec)}?keyframe_interval=${Number($('interval').value)||20}`);await saveBlob(res,`${currentCase}_${codec}.clp4`);setStatus(`Exported lossless ${codec} archive. Import the file below to verify it.`)}catch(e){setStatus(e.message,true)}}
+function recordRequest(){return {record:currentRecord,generations:Number($('steps').value),codec:$('codec').value,keyframe_interval:Number($('interval').value)||20}}
+async function readRecord(){const file=$('record-file').files?.[0];if(!file)throw Error('Choose a JSON file first.');if(file.size>2e6)throw Error('JSON demo import limit: 2 MB.');currentRecord=JSON.parse(await file.text());return recordRequest()}
+async function compareRecord(){try{setStatus('Validating uploaded automaton and recomputing its exact history …');const req=await readRecord();const data=await(await request('/api/compare-record',jsonPost(req))).json();renderResults(data);inCustom=true;currentStates=data.example.states;currentFrames=data.example.frames;
+  $('time').max=0;$('time').value=0;$('max-time').textContent='G0';showGrid(data.example.first,data.example.states,0,data.example.frames,data.example.automaton);
+  setStatus(`Custom JSON verified. Computed ${data.example.frames} frames; all seven lossless codecs round-trip exactly.`);
+}catch(e){setStatus(e.message,true)}}
+async function downloadRecord(){try{const req=await readRecord();const response=await request('/api/download-record',jsonPost(req));await saveBlob(response,`custom_${req.codec}.clp4`);setStatus('Custom experiment exported and round-trip checked. You can import the .clp4 file below.')}catch(e){setStatus(e.message,true)}}
+async function inspectArchive(){try{const file=$('archive-file').files?.[0];if(!file)throw Error('Choose a .clp4 archive first.');setStatus('Decompressing and verifying SHA-256 integrity …');const res=await request('/api/import',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:await file.arrayBuffer()});const data=await res.json();inCustom=true;currentStates=data.states;currentFrames=data.frames;
+  $('time').max=0;$('time').value=0;$('max-time').textContent='G0';showGrid(data.last,data.states,data.frames-1,data.frames,data.automaton);
+  setStatus(`PASS: ${file.name} · codec=${data.codec} · ${data.frames} frames · ${data.shape.join(' × ')} · checksum valid.`)
+}catch(e){setStatus(e.message,true)}}
+$('case').addEventListener('change',()=>loadExample($('case').value).catch(e=>setStatus(e.message,true)));
+$('time').addEventListener('input',()=>{if(inCustom)return;loadExample(currentCase,Number($('time').value)).catch(e=>setStatus(e.message,true))});
+$('codec').addEventListener('change',()=>{$('method-detail').textContent=explanations[$('codec').value]});
+$('compare').addEventListener('click',compare);$('download').addEventListener('click',downloadExample);
+$('compare-record').addEventListener('click',compareRecord);$('download-record').addEventListener('click',downloadRecord);$('inspect').addEventListener('click',inspectArchive);
+$('method-detail').textContent=explanations[$('codec').value];loadExamples().then(compare).catch(e=>setStatus(e.message,true));
+</script></body></html>
