@@ -16,6 +16,7 @@ from app.storage.json_storage import DEFAULT_SAVE_DIR, load_transition, save_tra
 from app.validators.validation_service import validate_configuration
 from app.api.ml import router as ml_router, MLRuntime
 from app.api.questions import router as questions_router
+from app.compression.web import app as compression_app
 
 AUTOMATA_DIR = Path(__file__).resolve().parents[2] / 'automata'
 BUILTINS = ('game_of_life', 'brians_brain', 'forest_fire', 'cyclic_automaton', 'crystal_growth')
@@ -57,6 +58,8 @@ def create_app(save_dir: Path = DEFAULT_SAVE_DIR) -> FastAPI:
     app.state.ml_runtime = MLRuntime()
     app.include_router(ml_router)
     app.include_router(questions_router)
+    # P4 is mounted as a local sub-application: the existing API routes stay unchanged.
+    app.mount("/api/compression", compression_app)
     app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
 
     @app.exception_handler(RequestValidationError)
