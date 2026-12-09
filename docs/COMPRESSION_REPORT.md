@@ -2,9 +2,9 @@
 
 ## Scop și limitări
 
-Implementarea P4 adaugă un **modul independent de compresie fără pierderi** peste datele numerice furnizate de P1. Nu modifică motorul determinist, encoderul dense/sparse/packed al P1, modelul NN, analiza Q1–Q5, API-ul original, frontendul React sau formatele vechi de salvare. Noul format `.clp4` are propriul import/export și propria pagină de demonstrație la `localhost:8001`.
+Implementarea P4 adaugă un **modul independent de compresie fără pierderi** peste datele numerice furnizate de P1. Nu modifică motorul determinist, encoderul dense/sparse/packed al P1, modelul NN, analiza Q1–Q5 sau formatele vechi de salvare. Este integrat în aplicația existentă prin puncte de montare minimale în API și React, păstrând și interfața P4 standalone pe `localhost:8001`.
 
-Datele de intrare sunt matrici numerice cu axele `(time, row, column)` și ID-uri conforme cu ordinea `automaton.states` din P1. Ordinea liniară este **row-major**, index = `row × width + col`. Metadatele conțin `shape`, `frames`, `states`, `dtype`, `codec`, versiune și checksum SHA-256 al istoricului original. La import sunt verificate integritatea datelor și limitele de dimensiune.
+Datele de intrare sunt matrici numerice cu axele `(time, row, column)` și ID-uri conforme cu ordinea `automaton.states` din P1. Ordinea liniară este **row-major**, index = `row × width + col`. Metadatele conțin `shape`, `frames`, `states`, `dtype`, `codec`, versiune și checksum SHA-256 pentru **metadatele canonice împreună cu istoricul numeric decomprimat**. La import sunt verificate integritatea datelor, ordinea stărilor, dimensiunile și limitele de siguranță.
 
 ## Cele 13 observații ale profesorului și unde se regăsesc
 
@@ -54,17 +54,23 @@ Se folosește `zlib.compress(level=9)` din biblioteca standard Python. DEFLATE c
 
 ```
 4 bytes   magic = CLP4
-1 byte    format version = 1
+1 byte    format version = 2
 4 bytes   header length (big-endian)
 N bytes   JSON UTF-8 header
 M bytes   payload binar, specific codecului
 ```
 
-SHA-256 este calculat pentru datele originale ale grilelor, în tipul numeric P1. Înregistrările comprimate conțin nume și ordine de stări, forma grilei și numărul generațiilor. Citirea respinge metadate incompatibile, streamuri trunchiate, poziții invalide, referințe incorecte, coduri imposibile și nepotrivirea checksumului. Importul este limitat intenționat la 2 milioane de valori și 8 MB de fișier în dashboard.
+În **formatul CLP4 v2**, SHA-256 se calculează peste serializarea JSON canonică a întregului antet relevant (fără însuși câmpul `sha256`) **și** peste istoricul numeric decomprimat în tipul P1. Sunt protejate, printre altele, **ordinea `states` (corespondența stare→ID)**, `shape`, `frames`, `dtype`, numele automatului, codecul și parametrul `keyframe_interval`. Ordinea cheilor JSON nu este semantică; ordinea elementelor listei `states` este semantică. La import, chiar dacă payloadul numeric este neschimbat, inversarea ordinii stărilor sau modificarea dimensiunilor invalidează checksumul. Un test de regresie verifică explicit aceste cazuri pentru toate cele șapte codecuri.
+
+Versiunea anterioară **CLP4 v1** verifica doar valorile numerice, motiv pentru care arhivele v1 nu sunt importate automat ca fiind verificabile complet; trebuie reexportate în v2 din istoricul original. SHA-256 detectează coruperea/modificări neînsoțite de recalcularea checksumului; nu asigură autenticitatea împotriva unui atacator care poate modifica și recalcula întregul fișier. Importul este limitat intenționat la 2 milioane de valori și 8 MB de fișier în dashboard.
 
 ## Metodologia benchmarkului
 
-Corpul de teste folosește direct `experiments.dataset_generation.fixtures.benchmark_cases()`, **fără regenerarea** sau rescrierea fișierelor P1: cinci familii de dataseturi și cinci istorice deterministe (`blinker`, `block`, `uniform_zero`, `uniform_full`, `life_high`). Fiecare codec comprimă și decomprimă aceleași cadre; reconstrucția este comparată bit cu bit. Pentru fiecare rezultat se înregistrează:
+Corpul de teste folosește direct `experiments.dataset_generation.fixtures.benchmark_cases()`, **fără regenerarea** sau rescrierea fișierelor P1: cinci familii de dataseturi și cinci istorice deterministe (`blinker`, `block`, `uniform_zero`, `uniform_full`, `life_high`).
+
+**Atenție la cele 30 de frame-uri afișate pentru fiecare dataset P1 mare:** acestea NU provin dintr-o singură simulare continuă. Fiecare dataset conține **6 traiectorii independente × 5 frame-uri/traiectorie** (G0 + patru pași), iar P1 le concatenează prin `ds.frames.reshape(-1, H, W)` pentru benchmarkul de compresie. Limitele dintre traiectorii nu reprezintă tranziții valide ale unei singure evoluții. Prin urmare, timpii și dimensiunile măsoară **compresia unei colecții de frame-uri concatenate**, nu compresia unui istoric neîntrerupt de 30 de generații. Cele cinci fixture-uri mici de referință au câte 5 frame-uri fiecare, produse de câte o singură traiectorie.
+
+Fiecare codec comprimă și decomprimă aceleași cadre; reconstrucția este comparată bit cu bit. Pentru fiecare rezultat se înregistrează:
 
 - lungimea întregii arhive `.clp4` (antet + container + payload), nu numai `payload.nbytes`;
 - procentul de economie relativ la un `.clp4` raw pentru același istoric;
@@ -92,9 +98,9 @@ Tabelul reflectă fișierul `backend/experiments/compression/benchmark.csv` al a
 
 ## Testare și verificarea independenței
 
-Testele nou introduse sunt exclusiv în `backend/tests/test_p4_compression.py`: **94 de teste trecute** pentru toate codecurile, toate fixture-urile P1, multistate uint16 (257 stări), grile minime, istorice repetate, import/export HTTP, JSON, corupere și verificarea SHA-256.
+Testele P4 sunt în `backend/tests/test_p4_compression.py` și `backend/tests/test_p4_integration.py`: **116 teste trecute**, incluzând codecurile, fixture-urile P1, multistate uint16 (257 stări), grile minime, istorice repetate, import/export HTTP și verificarea SHA-256 inclusiv pentru metadate modificate. Se verifică explicit că inversarea ordinii stărilor și modificarea dimensiunilor sunt respinse.
 
-Suita backend **excluzând testele `ml_api` care depind de checkpointul NN neîmpachetat**: 352 teste trecute. S-a comparat checksumul SHA-256 al tuturor celor **274 fișiere originale** din arhiva de intrare: **0 modificate și 0 lipsă**. Fișierele P4 sunt adăugate numai în căi noi.
+Suita backend **excluzând testele `ml_api` dependente de checkpointul NN**: **374 teste trecute** în mediul de verificare curent. Modificările curente pentru această corecție sunt limitate la `app/compression/core.py`, testele P4 și cele două documente P4/benchmark; nu sunt atinse modulele P1, P2, P3 sau punctele de integrare existente.
 
 ## Demonstrație în PyCharm
 

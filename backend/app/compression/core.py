@@ -19,7 +19,7 @@ import numpy as np
 from app.representation.mapping import StateMap, numeric_grid, state_dtype
 
 MAGIC = b"CLP4"
-VERSION = 1
+VERSION = 2  # v2 binds the metadata and the decoded numeric history into one checksum.
 MAX_TOTAL_CELLS = 2_000_000  # Protect standalone import tool from huge untrusted files.
 MAX_HEADER_BYTES = 100_000
 CODECS = ("raw", "rle", "huffman", "lz77", "delta", "delta_ref", "deflate")
@@ -366,6 +366,25 @@ def _deflate_decode(data: bytes, maximum: int) -> bytes:
         raise CompressionError(f"corrupted DEFLATE stream: {exc}") from exc
 
 
+def _integrity_digest(raw: bytes, header: dict) -> str:
+    """Hash the *decoded* history and all semantic metadata, excluding only the digest itself.
+
+    Canonical JSON makes the digest independent of JSON object key order, while
+    preserving meaningful ordering inside arrays such as ``states`` and ``shape``.
+    Length prefixes and a format-specific domain prevent ambiguous concatenation.
+    """
+    unsigned = {key: value for key, value in header.items() if key != "sha256"}
+    metadata = json.dumps(unsigned, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")
+    checksum = hashlib.sha256()
+    checksum.update(b"CLP4\x00metadata+history\x00v2")
+    checksum.update(struct.pack(">I", len(metadata)))
+    checksum.update(metadata)
+    checksum.update(struct.pack(">Q", len(raw)))
+    checksum.update(raw)
+    return checksum.hexdigest()
+
+
 def compress_history(frames: np.ndarray | Sequence, states: Sequence[str], *, codec: str = "rle",
                      automaton: str = "Custom automaton", keyframe_interval: int = 20) -> bytes:
     """Compress numeric frames with no information loss. Reuses P1 state->ID order."""
@@ -380,8 +399,7 @@ def compress_history(frames: np.ndarray | Sequence, states: Sequence[str], *, co
     header = {"format": "celllab.p4.history", "version": VERSION, "codec": codec,
               "automaton": automaton, "states": list(StateMap(states).states),
               "shape": [int(grid.shape[1]), int(grid.shape[2])], "frames": int(grid.shape[0]),
-              "order": "C", "dtype": grid.dtype.str, "keyframe_interval": keyframe_interval,
-              "sha256": hashlib.sha256(grid.tobytes(order="C")).hexdigest()}
+              "order": "C", "dtype": grid.dtype.str, "keyframe_interval": keyframe_interval}
     if codec == "raw":
         payload = grid.tobytes(order="C")
     elif codec == "rle":
@@ -395,6 +413,7 @@ def compress_history(frames: np.ndarray | Sequence, states: Sequence[str], *, co
         payload = zlib.compress(grid.tobytes(order="C"), level=9)
     elif codec in ("delta", "delta_ref"):
         payload = _delta_encode(grid, interval=keyframe_interval, references=codec == "delta_ref")
+    header["sha256"] = _integrity_digest(grid.tobytes(order="C"), header)
     encoded_header = json.dumps(header, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     if len(encoded_header) > MAX_HEADER_BYTES:
         raise CompressionError("metadata is too large")
@@ -402,12 +421,12 @@ def compress_history(frames: np.ndarray | Sequence, states: Sequence[str], *, co
 
 
 def decompress_history(archive: bytes) -> DecodedHistory:
-    """Read and validate a CLP4 container; reject corruption and checksum mismatches."""
+    """Read a CLP4 v2 archive; verify numeric data and semantic metadata together."""
     if not isinstance(archive, bytes) or len(archive) < 9:
         raise CompressionError("expected a CLP4 byte archive")
     magic, version, header_size = struct.unpack(">4sBI", archive[:9])
     if magic != MAGIC or version != VERSION or not 0 < header_size <= MAX_HEADER_BYTES:
-        raise CompressionError("unknown archive format or version")
+        raise CompressionError("unknown CLP4 format or version; v1 archives used a data-only checksum and must be re-exported")
     if len(archive) < 9 + header_size:
         raise CompressionError("truncated archive header")
     try:
@@ -456,8 +475,8 @@ def decompress_history(archive: bytes) -> DecodedHistory:
         values = _delta_decode(payload, frame_count, shape[0], shape[1], dtype, K,
                                interval=interval, references=codec == "delta_ref")
         raw = values.tobytes(order="C")
-    if len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != digest:
-        raise CompressionError("decoded history differs from original data (integrity check failed)")
+    if len(raw) != expected_bytes or _integrity_digest(raw, header) != digest:
+        raise CompressionError("decoded history or archive metadata failed SHA-256 integrity check")
     values = np.frombuffer(raw, dtype=dtype).copy().reshape(frame_count, *shape)
     if int(values.max()) >= K:
         raise CompressionError("invalid state IDs in decoded history")

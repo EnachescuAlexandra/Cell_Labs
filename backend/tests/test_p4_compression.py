@@ -148,3 +148,75 @@ def test_json_import_validated_by_original_engine():
     invalid = json.loads(json.dumps(data))
     invalid["initial_state"][0][0] = "MISSING"
     assert client.post("/api/compare-record", json={"record": invalid}).status_code == 422
+
+
+def _with_modified_p4_header(archive: bytes, update: dict) -> bytes:
+    """Simulate a modified JSON header without changing the original compressed payload."""
+    header_length = struct.unpack(">I", archive[5:9])[0]
+    header = json.loads(archive[9:9 + header_length])
+    header.update(update)
+    changed = json.dumps(header, ensure_ascii=False, sort_keys=True,
+                         separators=(",", ":")).encode("utf-8")
+    return struct.pack(">4sBI", b"CLP4", archive[4], len(changed)) + changed + archive[9 + header_length:]
+
+
+@pytest.mark.parametrize("codec", CODECS)
+def test_checksum_rejects_reordered_states_metadata(codec):
+    """Regression: same numeric grid must NOT validate with a swapped state-to-ID mapping."""
+    frames = np.array([[[0, 1, 0], [1, 0, 1]], [[1, 0, 1], [0, 1, 0]]], dtype=np.uint8)
+    archive = compress_history(frames, ["DEAD", "ALIVE"], codec=codec)
+    assert decompress_history(archive).states == ("DEAD", "ALIVE")
+
+    # The payload is unmodified and the two state IDs remain within range.
+    # The original data-only digest incorrectly accepted this archive.
+    tampered = _with_modified_p4_header(archive, {"states": ["ALIVE", "DEAD"]})
+    with pytest.raises(CompressionError, match="metadata|integrity"):
+        decompress_history(tampered)
+
+
+@pytest.mark.parametrize("codec", CODECS)
+def test_checksum_rejects_reshaped_metadata_with_same_cell_count(codec):
+    """Changing HxW from 2x3 to 3x2 must not silently reinterpret valid bytes."""
+    frames = np.array([[[0, 1, 0], [1, 0, 1]]], dtype=np.uint8)
+    archive = compress_history(frames, ["DEAD", "ALIVE"], codec=codec)
+    tampered = _with_modified_p4_header(archive, {"shape": [3, 2]})
+    with pytest.raises(CompressionError, match="metadata|integrity"):
+        decompress_history(tampered)
+
+
+def test_checksum_rejects_modified_automaton_name():
+    archive = compress_history(np.zeros((2, 2, 3), dtype=np.uint8), ["DEAD", "ALIVE"], codec="raw",
+                               automaton="Original automaton")
+    tampered = _with_modified_p4_header(archive, {"automaton": "Different automaton"})
+    with pytest.raises(CompressionError, match="metadata|integrity"):
+        decompress_history(tampered)
+
+
+def test_checksum_accepts_reordered_json_object_keys_not_changed_semantics():
+    """JSON object key order/whitespace is cosmetic; array element order is semantic."""
+    frames = np.zeros((2, 2, 3), dtype=np.uint8)
+    archive = compress_history(frames, ["DEAD", "ALIVE"], codec="raw")
+    n = struct.unpack(">I", archive[5:9])[0]
+    header = json.loads(archive[9:9 + n])
+    reformatted_header = json.dumps(header, indent=2, ensure_ascii=False).encode("utf-8")
+    reformatted = struct.pack(">4sBI", b"CLP4", archive[4], len(reformatted_header)) + reformatted_header + archive[9 + n:]
+    assert np.array_equal(decompress_history(reformatted).frames, frames)
+
+
+def test_v1_archive_is_not_silently_reported_as_metadata_verified():
+    """Old v1 checksum did not cover state ordering, so v2 import rejects it."""
+    v2 = compress_history(np.zeros((1, 2, 2), dtype=np.uint8), ["DEAD", "ALIVE"], codec="raw")
+    legacy = bytearray(v2)
+    legacy[4] = 1
+    with pytest.raises(CompressionError, match="v1 archives"):
+        decompress_history(bytes(legacy))
+
+
+def test_http_import_rejects_modified_state_mapping():
+    """The UI/API must not report a metadata-tampered CLP4 file as verified."""
+    archive = compress_history(np.array([[[0, 1], [1, 0]]], dtype=np.uint8),
+                               ["DEAD", "ALIVE"], codec="delta_ref")
+    tampered = _with_modified_p4_header(archive, {"states": ["ALIVE", "DEAD"]})
+    response = TestClient(app).post("/api/import", content=tampered)
+    assert response.status_code == 422
+    assert "integrity" in response.json()["detail"]
