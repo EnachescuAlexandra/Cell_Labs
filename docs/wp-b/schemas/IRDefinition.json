@@ -1,0 +1,460 @@
+{
+  "$defs": {
+    "BooleanExpr": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "and",
+            "or",
+            "not"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "args": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "and": "#/$defs/BooleanExpr",
+                "count": "#/$defs/CountCond",
+                "not": "#/$defs/BooleanExpr",
+                "or": "#/$defs/BooleanExpr",
+                "pattern": "#/$defs/PatternCond",
+                "quantifier": "#/$defs/Quantifier",
+                "self": "#/$defs/SelfCond"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/CountCond"
+              },
+              {
+                "$ref": "#/$defs/SelfCond"
+              },
+              {
+                "$ref": "#/$defs/PatternCond"
+              },
+              {
+                "$ref": "#/$defs/Quantifier"
+              },
+              {
+                "$ref": "#/$defs/BooleanExpr"
+              }
+            ]
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Args",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "args"
+      ],
+      "title": "BooleanExpr",
+      "type": "object"
+    },
+    "CountCond": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "count",
+          "default": "count",
+          "title": "Kind",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "==",
+            "!=",
+            "<",
+            "<=",
+            ">",
+            ">="
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state",
+        "op",
+        "value"
+      ],
+      "title": "CountCond",
+      "type": "object"
+    },
+    "IRRule": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "and": "#/$defs/BooleanExpr",
+                  "count": "#/$defs/CountCond",
+                  "not": "#/$defs/BooleanExpr",
+                  "or": "#/$defs/BooleanExpr",
+                  "pattern": "#/$defs/PatternCond",
+                  "quantifier": "#/$defs/Quantifier",
+                  "self": "#/$defs/SelfCond"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/CountCond"
+                },
+                {
+                  "$ref": "#/$defs/SelfCond"
+                },
+                {
+                  "$ref": "#/$defs/PatternCond"
+                },
+                {
+                  "$ref": "#/$defs/Quantifier"
+                },
+                {
+                  "$ref": "#/$defs/BooleanExpr"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When"
+        },
+        "do": {
+          "items": {
+            "$ref": "#/$defs/SetState"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Do",
+          "type": "array"
+        },
+        "probability": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Probability",
+          "type": "number"
+        },
+        "priority": {
+          "default": 0,
+          "title": "Priority",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "title": "IRRule",
+      "type": "object"
+    },
+    "PatternCell": {
+      "additionalProperties": false,
+      "properties": {
+        "row": {
+          "maximum": 20,
+          "minimum": -20,
+          "title": "Row",
+          "type": "integer"
+        },
+        "col": {
+          "maximum": 20,
+          "minimum": -20,
+          "title": "Col",
+          "type": "integer"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "row",
+        "col",
+        "value"
+      ],
+      "title": "PatternCell",
+      "type": "object"
+    },
+    "PatternCond": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "pattern",
+          "default": "pattern",
+          "title": "Kind",
+          "type": "string"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/PatternCell"
+          },
+          "maxItems": 1681,
+          "minItems": 1,
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cells"
+      ],
+      "title": "PatternCond",
+      "type": "object"
+    },
+    "Quantifier": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "quantifier",
+          "default": "quantifier",
+          "title": "Kind",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "at_least",
+            "exactly",
+            "at_most",
+            "none",
+            "all"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "value": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mode",
+        "state"
+      ],
+      "title": "Quantifier",
+      "type": "object"
+    },
+    "RNGConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed"
+      ],
+      "title": "RNGConfig",
+      "type": "object"
+    },
+    "SelfCond": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "self",
+          "default": "self",
+          "title": "Kind",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "==",
+            "!="
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "value"
+      ],
+      "title": "SelfCond",
+      "type": "object"
+    },
+    "SetState": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "set_state",
+          "default": "set_state",
+          "title": "Kind",
+          "type": "string"
+        },
+        "to": {
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "title": "SetState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ir_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Ir Version",
+      "type": "integer"
+    },
+    "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "width": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Height",
+      "type": "integer"
+    },
+    "states": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "States",
+      "type": "array"
+    },
+    "topology": {
+      "default": "grid2d",
+      "enum": [
+        "grid2d",
+        "line1d"
+      ],
+      "title": "Topology",
+      "type": "string"
+    },
+    "boundary": {
+      "default": "fixed",
+      "enum": [
+        "fixed",
+        "toroidal"
+      ],
+      "title": "Boundary",
+      "type": "string"
+    },
+    "neighborhood": {
+      "default": "moore",
+      "enum": [
+        "moore",
+        "von_neumann"
+      ],
+      "title": "Neighborhood",
+      "type": "string"
+    },
+    "radius": {
+      "default": 1,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Radius",
+      "type": "integer"
+    },
+    "update_policy": {
+      "default": "synchronous",
+      "enum": [
+        "synchronous",
+        "async_scan",
+        "async_random"
+      ],
+      "title": "Update Policy",
+      "type": "string"
+    },
+    "pattern_padding": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pattern Padding"
+    },
+    "default": {
+      "const": "keep",
+      "type": "string",
+      "default": "keep",
+      "title": "Default"
+    },
+    "rng": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RNGConfig"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/IRRule"
+      },
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "width",
+    "height",
+    "states"
+  ],
+  "title": "IRDefinition",
+  "type": "object"
+}

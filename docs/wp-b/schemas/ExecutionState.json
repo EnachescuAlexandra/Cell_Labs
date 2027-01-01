@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "grid": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Grid",
+      "type": "array"
+    },
+    "rng_state": {
+      "anyOf": [
+        {
+          "items": {},
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rng State"
+    },
+    "schedule_position": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Schedule Position",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "grid"
+  ],
+  "title": "ExecutionState",
+  "type": "object"
+}
