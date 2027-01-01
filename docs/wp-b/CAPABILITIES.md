@@ -1,26 +1,30 @@
-# Verified capabilities
+﻿# Verified WP-B capabilities
 
-Status is proposed. Counts describe execution tests, with production mounts pending.
+Status is proposed. Production integration remains pending C/D ownership work.
 
-| Roadmap family | Status | Evidence |
+| Roadmap family | Verified status | Evidence |
 | --- | --- | --- |
-| 1 Elementary / Rule 30 | implemented/tested | Eight triplets, Boolean oracle, fixed/toroidal widths 1/2/7, trace |
+| 1 Elementary / Rule 30 | implemented/tested | All triplets, Boolean oracle, fixed/toroidal widths 1/2/7 and trace |
 | 2 Brian's Brain | legacy regression verified | Five-generation comparison |
 | 3 Cyclic CA | legacy regression verified | Five-generation comparison |
-| 4 Langton | deferred | No agent strategy |
-| 5 Forest Fire | legacy regression, stochastic partial | Seeded fixture and resume tests, additional edge oracles pending |
-| 6 Sandpile | unsupported | Numeric strategy absent |
-| 7 Traffic | deferred | Final gate unmet |
-| 8 Predator–Prey | deferred | Final gate unmet |
-| 9 SIR | deterministic implemented/tested | Independent one-step grid oracle and resume tests |
-| 10 Schelling | deferred | Final gate unmet |
-| 11 Voter | implemented/tested for radius-one Moore | Independent majority grid oracle and replay |
+| 4 Langton | implemented/tested | 12-step independent trace for each update policy, fixed edge, conflicts/replay |
+| 5 Forest Fire | legacy and stochastic implemented/tested | Independent RNG oracle, no-eligibility and probability edges, checkpoint replay |
+| 6 Sandpile | implemented/tested | Independent serial oracle, center/corner sinks, cascade, bounded torus |
+| 7 Traffic | gated | Final awaits D4/CP3 integration gate |
+| 8 Predator–Prey | gated | Final awaits D4/CP3 integration gate |
+| 9 SIR | deterministic implemented/tested | Independent grid oracle and replay |
+| 10 Schelling | gated | Final awaits D4/CP3 integration gate |
+| 11 Voter | radius-one Moore majority implemented/tested | Independent grid oracle and replay |
 | 12 Crystal Growth | legacy regression verified | Five-generation comparison |
-| 13 Diffusion | unsupported | Numeric strategy absent |
-| 14 Falling Sand | deferred | Stretch gate unmet |
-| 15 Ecosystem | deferred | Stretch gate unmet |
+| 13 Diffusion | implemented/tested | Uniform/impulse/isolated cell, mass tolerance, domain/clamp |
+| 14 Falling Sand | gated | Final stretch awaits prior targets |
+| 15 Ecosystem | gated | Final stretch awaits prior targets |
 | Extra Game of Life | legacy regression verified | Five-generation comparison |
 
-Seven of fifteen nominal families have execution coverage including the three existing families 2, 3 and 12, existing family 5 and new families 1, 9 and 11. Stochastic Forest Fire is a variant of family 5. Game of Life is counted separately. Production integration of the new router and panel is pending.
+Ten of fifteen nominal families now have verified execution. Stochastic Fire is a variant of family 5. Game of Life is an additional family outside the roadmap's fifteen.
 
-ReferenceStrategy reports its supported categorical actions, policies and topologies. Numeric fields, agents, movement, interactions, custom offsets and stable_iterate are unsupported. New full-state API execution is blocked until C supplies the semantic validation adapter. The execution layer exposes a categorical temporary state interface. It does not claim compatibility with a final StateCodec contract.
+ReferenceStrategy exposes supported topology/policy/actions and the supported numeric operations per target. It selects execution from the numeric domain, action types and agent state. It does not inspect definition.name. Numeric grid and categorical/agent layers execute through their respective strategy paths. Unsupported combinations fail explicitly.
+
+Numeric self supports add/sub/set/avg/redistribute. each_neighbor and named_dir support add/sub. Only deterministic redistribution supports stable_iterate. Numeric async, mixed numeric/agent execution, Interact, agent stabilization, SetState after forward and multiple forwards per agent rule remain unsupported. Interact is structurally modeled for future implementation. Auxiliary numeric_fields are preserved and validated but are not action targets.
+
+The full state contains grid, agents, numeric_fields, rng_state and schedule_position. C's complete StateCodec contract remains proposed. Production v2 initialization and execution return 503 without C's semantic adapter. The isolated live harness visibly mocks that adapter while running the real Python engine. Component tests and a live Vite serving check cover the separate browser harness. Production shell mounting remains owned by D.

@@ -1,15 +1,35 @@
-# WP-B integration
+﻿# WP-B integration
 
-Status is proposed. The application shell currently retains its existing mounts.
+All contracts are proposed. Existing production mounting files are owned by D and remain unchanged.
 
-D can import `router` from `app.api.simulation` and call `app.include_router(router)` after removing the six corresponding discovery/validation/simulation handlers from main.py. Preserve the existing exception handlers. Health, ML, questions, compression and storage remain owned by their existing modules. Mounting both sets of handlers would register duplicate routes.
+## Production integration by D and C
 
-For complete-state execution, use `create_router(validate_state=adapter)` instead. C supplies an adapter accepting IRDefinition and ExecutionState and raising ValueError when semantic validation fails. This temporary interface needs confirmation against C's final codec contract. Without the adapter, v2 execution returns 503. Tests use an explicitly named mock validator. They do not establish production semantic validation.
+D imports create_router from app.api.simulation and mounts app.include_router(create_router(validate_state=C_adapter)) after removing its six matching discovery/validation/simulation handlers. Preserve the existing HTTP exception handlers. Health, ML, questions, compression and storage retain their owners. Avoid registering both sets of matching routes.
 
-The legacy catalog contains the original five definitions. Legacy run-all executes the original four. The proposed endpoint `/api/v2/automata/rule_30` loads the separate IR fixture. `/api/v2/simulations/capabilities` reports execution support and whether the semantic adapter exists. POST v2 next/run accepts automaton, state, generations and retain_history and returns complete categorical state/history.
+C's adapter accepts IRDefinition and ExecutionState and raises ValueError on semantic rejection. Missing adapter returns 503 for v2 initialization and execution. Legacy validation delegates to C's existing validation_service. The current proposed state interface includes grid, agents, numeric_fields, rng_state and schedule_position. C's final codec contract and global semantic validator have not been integrated or claimed as ratified.
 
-Run the router tests from the root with `.venv/Scripts/python.exe -B -m pytest -p no:cacheprovider -q backend/tests/test_simulation_api.py`. Production mounting and live UI integration remain pending D's work.
+The legacy catalog retains the original five definitions and run-all the original four. The v2 catalog includes normalized legacy definitions plus Rule 30, SIR, seeded Forest Fire, majority Voter, Sandpile, Diffusion and Langton. The endpoints supply load, init, next, run and capabilities. init accepts automaton and initial_state. next/run accept automaton, complete state, generations and retain_history. next forces one generation. Responses retain every state layer.
 
-D can import `SimulationPanel` from `frontend/src/sim/SimulationPanel` and supply `config` containing an IR automaton and initial_state. The optional client implements SimulationClient, and mock=true visibly labels a supplied mock. onStateChange supplies the current complete categorical frame for C's active context adapter. The live client uses the proposed v2 route. The component supports paint, reset, step, batch execution, playback, speed and history navigation. It aborts requests on reset or replacement configuration and discards stale results. Editing starts a fresh trajectory. Stepping from an older frame truncates the later trajectory. Integration into the application shell remains pending.
+D imports SimulationWorkspace from frontend/src/sim/SimulationWorkspace for a catalog and configuration editor, or SimulationPanel for a supplied configuration. Optional SimulationClient and CatalogClient props provide integration points. SimulationPanel's onStateChange supplies the whole selected frame for C's active-context adapter. The live client validates response structure against generated JSON schemas. A/C/D mocks are provisional transports documented in frontend/src/contracts/README.md.
 
-The panel is currently driven by props. A catalog/configuration editor, numeric/agent rendering, independent browser harness and optional history controls remain unfinished. The frontend contracts currently cover categorical IR and simulation only. A/C/D parse, clarification, analysis and storage mocks remain pending their published schemas.
+## Isolated live harness
+
+Run these commands from the repository root in separate terminals.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.api.simulation_harness:app --app-dir backend --host 127.0.0.1 --port 8000
+cd frontend
+npm.cmd run dev
+```
+
+Open http://127.0.0.1:5173/sim.html. The harness explicitly identifies mock semantic validation and uses the real Python reference engine. Its API identity endpoint is /api/wp-b/harness. This is separate from the team application entry point. Production C validation and D shell integration remain pending. The harness supplies no production StateCodec.
+
+The live test binds an ephemeral loopback port, starts this ASGI app, checks catalog/init/next/run and checkpoint replay, then stops the server. It covers Rule 30, stochastic Fire, Sandpile, Diffusion and Langton. Python tests exercised real HTTP. Browser interactions were exercised through component tests and the independently served Vite harness, without claiming a manual visual browser review.
+
+## Configuration and semantics
+
+SimulationWorkspace offers catalog selection, dimensions, boundary, neighborhood, supported policies, seed and JSON editing. JSON provides expression/action parameters, thresholds, probabilities, numeric domains and agent definitions. SimulationPanel displays state colors, numeric values and agent directions, with paint, reset, step/batch, playback/speed, history retention and navigation. Numeric editing enforces the declared domain. Resizing cannot strand an agent outside the grid. Applying configuration starts a new trajectory and cancels stale execution.
+
+The full-state runner makes independent history frames. Stepping from an old frame branches and truncates its future. Disabling history retains only the server's final checkpoint and never invents intermediate frames. Reset, configuration changes and unmount abort pending requests. Mocks are visibly labeled and fixed to documented examples. Python computes all transitions.
+
+Final work is gated by D4 and CP3 in section 5 of P1_REQUIREMENTS.md. The WP-B isolated D4 implementation is tested. Production C/D integration and CP3 completion have no confirmation in this checkout, so that gate is recorded as pending.
