@@ -17,3 +17,9 @@ ExecutionState is a temporary categorical state contract containing grid, rng_st
 ReferenceStrategy implements step and capabilities. step_state and run_state are pure execution entry points. They do executable-state checks but do not replace C's semantic validation. The separate v2 router requires an injected C validation adapter. Missing integration returns 503. run_state permits 1–10000 generations and copies history frames independently.
 
 Generated JSON Schemas live in schemas/. Regenerate them from IRDefinition.model_json_schema(by_alias=True) and ExecutionState.model_json_schema().
+
+## Declarative fixtures
+
+New fixtures live under backend/automata/ir because P1 intentionally scans top-level JSON files as legacy definitions. This layout adjustment preserves that caller's behavior.
+
+SIR uses a threshold of one infected neighbor, followed by recovery after one infected generation. Recovered cells remain recovered. This is a simple discrete demonstration model. Forest Fire uses growth probability .1 and spontaneous ignition .01, seed zero, synchronous snapshot propagation with priority one, and unconditional FIRE to EMPTY. Zero probabilities are represented by omitting the corresponding rule. The voter fixture implements deterministic strict majority over radius-one Moore neighbors with tie keep. Its count enumeration assumes at most eight neighbors. It implements the roadmap's majority variant.

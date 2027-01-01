@@ -1,0 +1,78 @@
+{
+  "automaton": {
+    "ir_version": 1,
+    "name": "Forest Fire stochastic",
+    "width": 3,
+    "height": 2,
+    "states": [
+      "EMPTY",
+      "TREE",
+      "FIRE"
+    ],
+    "rules": [
+      {
+        "from": "FIRE",
+        "when": null,
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "EMPTY"
+          }
+        ]
+      },
+      {
+        "from": "EMPTY",
+        "when": null,
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "TREE"
+          }
+        ],
+        "probability": 0.1
+      },
+      {
+        "from": "TREE",
+        "when": {
+          "kind": "count",
+          "state": "FIRE",
+          "op": ">=",
+          "value": 1
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "FIRE"
+          }
+        ],
+        "priority": 1
+      },
+      {
+        "from": "TREE",
+        "when": null,
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "FIRE"
+          }
+        ],
+        "probability": 0.01
+      }
+    ],
+    "rng": {
+      "seed": 0
+    }
+  },
+  "initial_state": [
+    [
+      "EMPTY",
+      "TREE",
+      "TREE"
+    ],
+    [
+      "TREE",
+      "FIRE",
+      "TREE"
+    ]
+  ]
+}

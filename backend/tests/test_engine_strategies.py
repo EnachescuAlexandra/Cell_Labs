@@ -14,7 +14,7 @@ AUTOMATA = Path(__file__).resolve().parents[1] / "automata"
 
 
 def rule30():
-    fixture = json.loads((AUTOMATA / "rule_30.json").read_text())
+    fixture = json.loads((AUTOMATA / "ir" / "rule_30.json").read_text())
     return IRDefinition.model_validate(fixture["automaton"]), ExecutionState(grid=fixture["initial_state"])
 
 
@@ -80,3 +80,60 @@ def test_invalid_state_and_step_limit():
         step_state(ExecutionState(grid=[["bad"]]), definition)
     with pytest.raises(ValueError):
         run_state(state, definition, True)
+
+
+@pytest.mark.parametrize("name", ["sir_deterministic", "forest_fire_stochastic", "voter"])
+def test_declarative_fixtures(name):
+    fixture = json.loads((AUTOMATA / 'ir' / f'{name}.json').read_text())
+    definition = IRDefinition.model_validate(fixture['automaton'])
+    state = ExecutionState(grid=fixture['initial_state'])
+    first = run_state(state, definition, 4, True)
+    assert first == run_state(state, definition, 4, True)
+    resumed = run_state(first['history'][2], definition, 2)['final_state']
+    assert resumed == first['final_state']
+
+
+def test_sir_independent_expected():
+    fixture = json.loads((AUTOMATA / 'ir' / 'sir_deterministic.json').read_text())
+    definition = IRDefinition.model_validate(fixture['automaton'])
+    state = ExecutionState(grid=fixture['initial_state'])
+    assert step_state(state, definition).grid == [['I', 'R', 'I'], ['I', 'I', 'R']]
+
+
+def test_voter_tie_and_strict_majority():
+    fixture = json.loads((AUTOMATA / 'ir' / 'voter.json').read_text())
+    definition = IRDefinition.model_validate(fixture['automaton'])
+    state = ExecutionState(grid=fixture['initial_state'])
+    # Top-middle has three A neighbors and two B neighbors.
+    assert step_state(state, definition).grid == [['A', 'A', 'B'], ['A', 'B', 'B']]
+
+
+@pytest.mark.parametrize('boundary', ['fixed', 'toroidal'])
+@pytest.mark.parametrize('width', [1, 2, 7])
+def test_rule30_edges_against_independent_boolean_oracle(boundary, width):
+    definition, _ = rule30()
+    definition = definition.model_copy(update={'width': width, 'boundary': boundary})
+    row = ['1'] + ['0'] * (width - 1)
+    state = ExecutionState(grid=[row])
+    for _ in range(5):
+        def bit(index):
+            if boundary == 'toroidal':
+                return int(row[index % width])
+            return int(row[index]) if 0 <= index < width else 0
+        expected = [str(bit(c - 1) ^ (bit(c) | bit(c + 1))) for c in range(width)]
+        state = step_state(state, definition)
+        assert state.grid == [expected]
+        row = expected
+
+
+def test_conflicting_priorities_and_empty_neighborhood_quantifier():
+    definition = IRDefinition.model_validate({'name': 'Conflict', 'width': 1, 'height': 1,
+        'states': ['0', '1'], 'rules': [
+            {'when': {'kind': 'quantifier', 'mode': 'all', 'state': '1'},
+             'do': [{'kind': 'set_state', 'to': '1'}]},
+            {'do': [{'kind': 'set_state', 'to': '0'}]}]})
+    state = ExecutionState(grid=[['0']])
+    with pytest.raises(ValueError, match='Conflicting'):
+        step_state(state, definition)
+    definition.rules[0].priority = 1
+    assert step_state(state, definition).grid == [['1']]
