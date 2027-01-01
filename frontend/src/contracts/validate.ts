@@ -101,7 +101,8 @@ export function parseConfig(value: unknown): SimulationConfig {
       || (domain.type === 'integer' && !Number.isInteger(cell))
       || (domain.minimum != null && cell < domain.minimum)
       || (domain.maximum != null && cell > domain.maximum)))) throw new Error('Initial values must satisfy the numeric domain.');
-  } else if (state.grid.some(row => row.some(cell => typeof cell !== 'string' || !definition.states.includes(cell)))) {
+  } else if (definition.states.length < 2 || new Set(definition.states).size !== definition.states.length
+    || state.grid.some(row => row.some(cell => typeof cell !== 'string' || !definition.states.includes(cell)))) {
     throw new Error('Initial grid contains undeclared states.');
   }
   return { automaton: definition, initial_state: state.grid };

@@ -16,7 +16,7 @@ export function SimulationPanel({ config, client = liveClient, mock = false, onS
   }
   const [frames, setFrames] = useState<ExecutionState[]>([freshState()]);
   const [position, setPosition] = useState(0);
-  const [paint, setPaint] = useState(config.automaton.states[0]);
+  const [paint, setPaint] = useState(config.automaton.states[0] ?? '');
   const [generations, setGenerations] = useState(1);
   const [speed, setSpeed] = useState(500);
   const [playing, setPlaying] = useState(false);
@@ -39,7 +39,7 @@ export function SimulationPanel({ config, client = liveClient, mock = false, onS
 
   useEffect(() => {
     reset();
-    setPaint(config.automaton.states[0]);
+    setPaint(config.automaton.states[0] ?? '');
     return () => { request.current?.abort(); };
   }, [config, client]);
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fixtureCatalog, legacyFixture, mockCatalog, mockContext, mockSimulation, sharedMocks } from './mocks';
+import { fixtureCatalog, legacyFixture, mockCatalog, mockContext, mockSimulation, sharedMocks, simulationMocks } from './mocks';
 import { isDefinition, isState, parseConfig, parseResult } from './validate';
 
 describe('shared CP0 contract harness', () => {
@@ -33,6 +33,9 @@ describe('shared CP0 contract harness', () => {
     expect((await sharedMocks.context()).id).toBe('mock-context');
     expect((await sharedMocks.save()).id).toBe('mock-record');
     expect((await sharedMocks.load()).version).toBe(1);
+    expect((await simulationMocks.capabilities()).agents).toBe(true);
+    expect((await simulationMocks.init()).grid).toEqual(mockContext.initial_state.grid);
+    expect((await simulationMocks.validate()).automaton.name).toBe('Rule 30');
     await expect(sharedMocks.fail()).rejects.toThrow('Mock validation failed.');
   });
 });

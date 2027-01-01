@@ -11,7 +11,7 @@ import type { ParseResult } from './parse';
 import type { ClarificationResult } from './clarification';
 import type { AnalysisResult } from './analysis';
 import type { APIError, FullStateRecord } from './storage';
-import type { CatalogClient, SimulationClient } from './simulation';
+import type { Capabilities, CatalogClient, SimulationClient, StateRequest } from './simulation';
 
 export const fixtureCatalog = {
   rule_30: parseConfig(rule30), forest_fire_stochastic: parseConfig(fire),
@@ -57,4 +57,22 @@ export const sharedMocks = {
   async save(): Promise<{ id: string; message: string }> { return { id: 'mock-record', message: 'Mock record saved.' }; },
   async load(): Promise<FullStateRecord> { return structuredClone(mockStoredRecord); },
   async fail(): Promise<never> { throw new Error(mockError.error.message); },
+};
+
+export const mockCapabilities: Capabilities = {
+  topologies: ['grid2d', 'line1d'], policies: ['synchronous', 'async_scan', 'async_random', 'stable_iterate'],
+  actions: ['set_state', 'numeric', 'move'], seeded: true, numeric: true, agents: true,
+  unsupported: ['interact', 'mixed numeric/agent layers'], validation_available: false,
+};
+
+/** Route-equivalent adapters for consumers that need init/next/run/catalog/capabilities. */
+export const simulationMocks = {
+  catalog: mockCatalog,
+  async capabilities(): Promise<Capabilities> { return structuredClone(mockCapabilities); },
+  async init() { return structuredClone(mockContext.initial_state); },
+  async validate() { return structuredClone(fixtureCatalog.rule_30); },
+  async next(request: StateRequest, signal: AbortSignal) {
+    return mockSimulation.run({ ...request, generations: 1 }, signal);
+  },
+  run: mockSimulation.run,
 };

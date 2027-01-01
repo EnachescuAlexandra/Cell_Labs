@@ -228,3 +228,56 @@ def test_schemas_match_models():
     schema_dir = Path(__file__).resolve().parents[2] / 'docs' / 'wp-b' / 'schemas'
     for model in (IRDefinition, ExecutionState, InitialRequest, StateRequest):
         assert json.loads((schema_dir / f'{model.__name__}.json').read_text()) == model.model_json_schema(by_alias=True)
+
+
+def test_fixed_ant_turns_and_toggles_before_blocked_forward():
+    definition, _ = load('langtons_ant')
+    definition.width, definition.height, definition.boundary = 1, 1, 'fixed'
+    definition.agents[0].row = definition.agents[0].col = 0
+    result = step_state(initial_state([['WHITE']], definition), definition)
+    assert result.grid == [['BLACK']]
+    assert (result.agents[0].row, result.agents[0].col, result.agents[0].direction) == (0, 0, 'E')
+
+
+def test_diffusion_isolated_cell_and_numeric_policy_rejection():
+    definition, _ = load('diffusion')
+    definition.width = definition.height = 1
+    state = ExecutionState(grid=[[3.]])
+    assert step_state(state, definition).grid == [[3.]]
+    definition.update_policy = 'async_scan'
+    with pytest.raises(ValueError, match='numeric policy'):
+        step_state(state, definition)
+
+
+def test_expression_depth_pattern_duplicates_and_agent_state_failures():
+    definition, _ = load('rule_30')
+    data = definition.model_dump(by_alias=True)
+    expr = {'kind': 'self', 'op': '==', 'value': '0'}
+    for _ in range(18):
+        expr = {'kind': 'not', 'args': [expr]}
+    data['rules'][0]['when'] = expr
+    with pytest.raises(ValidationError, match='depth'):
+        IRDefinition.model_validate(data)
+    data['rules'][0]['when'] = {'kind': 'pattern', 'cells': [
+        {'row': 0, 'col': 1, 'value': '0'}, {'row': 0, 'col': 1, 'value': '1'}]}
+    with pytest.raises(ValidationError, match='Duplicate'):
+        IRDefinition.model_validate(data)
+    with pytest.raises(ValidationError):
+        ExecutionState(grid=[['0']], agents=[{'id': 'a', 'kind': 'ant', 'row': 0, 'col': 0, 'vars': {'energy': float('nan')}}])
+
+
+def test_equal_priority_numeric_effect_conflict_is_transactional():
+    definition, state = load('diffusion')
+    original = state.model_dump()
+    other = definition.rules[0].model_copy(deep=True)
+    other.actions[0].value = .5
+    definition.rules.append(other)
+    with pytest.raises(ValueError, match='Conflicting'):
+        step_state(state, definition)
+    assert state.model_dump() == original
+
+
+@pytest.mark.parametrize('rng_state', [[3, [], None], [3, [0] * 625, 'bad'], [3, [0] * 624 + [625], None]])
+def test_invalid_rng_state(rng_state):
+    with pytest.raises(ValidationError):
+        ExecutionState(grid=[['A']], rng_state=rng_state)

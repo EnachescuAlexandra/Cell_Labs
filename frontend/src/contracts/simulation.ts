@@ -19,6 +19,7 @@ export interface Capabilities {
   topologies: string[]; policies: string[]; actions: string[];
   seeded: boolean; numeric: boolean; agents: boolean; unsupported: string[];
   validation_available?: boolean;
+  numeric_operations?: Record<string, string[]>;
 }
 
 export const liveCatalog: CatalogClient = {

@@ -116,6 +116,19 @@ class Agent(StrictModel):
     direction: Literal["N", "E", "S", "W"] = "N"
     vars: dict[str, JsonValue] = Field(default_factory=dict)
 
+    @model_validator(mode="after")
+    def finite_vars(self):
+        pending = list(self.vars.values())
+        while pending:
+            value = pending.pop()
+            if isinstance(value, float) and not math.isfinite(value):
+                raise ValueError("Agent variables must be finite JSON")
+            if isinstance(value, list):
+                pending.extend(value)
+            if isinstance(value, dict):
+                pending.extend(value.values())
+        return self
+
 
 class NumericDomain(StrictModel):
     type: Literal["integer", "float"]
@@ -160,7 +173,7 @@ class IRDefinition(StrictModel):
     name: str = Field(min_length=1, max_length=100)
     width: int = Field(ge=1, le=100)
     height: int = Field(ge=1, le=100)
-    states: list[str] = Field(min_length=2)
+    states: list[str]
     topology: Literal["grid2d", "line1d"] = "grid2d"
     boundary: Literal["fixed", "toroidal"] = "fixed"
     neighborhood: Literal["moore", "von_neumann", "custom"] = "moore"
@@ -182,6 +195,8 @@ class IRDefinition(StrictModel):
             raise ValueError("line1d requires height=1")
         if len(set(self.states)) != len(self.states) or any(not state for state in self.states):
             raise ValueError("States must be unique nonempty strings")
+        if self.numeric_domain is None and len(self.states) < 2:
+            raise ValueError("Categorical automata require at least two states")
         if self.pattern_padding is not None and self.pattern_padding not in self.states:
             raise ValueError("Pattern padding must be a declared state")
         offsets = [(offset.row, offset.col) for offset in self.offsets]

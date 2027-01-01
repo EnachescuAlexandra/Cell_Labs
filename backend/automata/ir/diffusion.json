@@ -4,10 +4,7 @@
     "name": "Diffusion",
     "width": 5,
     "height": 5,
-    "states": [
-      "unused",
-      "reserved"
-    ],
+    "states": [],
     "neighborhood": "von_neumann",
     "numeric_domain": {
       "type": "float",

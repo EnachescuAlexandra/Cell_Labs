@@ -116,7 +116,11 @@ class ReferenceStrategy:
                 "policies": ["synchronous", "async_scan", "async_random", "stable_iterate"],
                 "actions": ["set_state", "numeric", "move"], "seeded": True,
                 "numeric": True, "agents": True,
-                "unsupported": ["interact", "mixed numeric/agent layers", "async numeric", "stable_iterate agents"]}
+                "numeric_operations": {"self": ["add", "sub", "set", "avg", "redistribute"],
+                                       "each_neighbor": ["add", "sub"], "named_dir": ["add", "sub"]},
+                "unsupported": ["interact", "mixed numeric/agent layers", "async numeric", "stable_iterate agents",
+                                "multiple forward moves", "SetState after forward", "stochastic stabilization",
+                                "stable_iterate without redistribution"]}
 
     def step(self, state, definition):
         definition = IRDefinition.model_validate(definition.model_dump(by_alias=True))
