@@ -1,20 +1,114 @@
 {
+  "$defs": {
+    "Agent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "row": {
+          "minimum": 0,
+          "title": "Row",
+          "type": "integer"
+        },
+        "col": {
+          "minimum": 0,
+          "title": "Col",
+          "type": "integer"
+        },
+        "direction": {
+          "default": "N",
+          "enum": [
+            "N",
+            "E",
+            "S",
+            "W"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "vars": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Vars",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "row",
+        "col"
+      ],
+      "title": "Agent",
+      "type": "object"
+    },
+    "JsonValue": {}
+  },
   "additionalProperties": false,
   "properties": {
     "grid": {
       "items": {
         "items": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ]
         },
         "type": "array"
       },
       "title": "Grid",
       "type": "array"
     },
+    "agents": {
+      "items": {
+        "$ref": "#/$defs/Agent"
+      },
+      "maxItems": 10000,
+      "title": "Agents",
+      "type": "array"
+    },
+    "numeric_fields": {
+      "additionalProperties": {
+        "items": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "title": "Numeric Fields",
+      "type": "object"
+    },
     "rng_state": {
       "anyOf": [
         {
-          "items": {},
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
           "type": "array"
         },
         {

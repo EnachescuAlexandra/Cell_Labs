@@ -3,6 +3,7 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.engine.simulator import next_generation
+from app.engine.history import run_steps
 from app.models.automaton import AutomatonDefinition
 from app.validators.validation_service import validate_configuration
 
@@ -29,10 +30,5 @@ def run_simulation(initial_grid: list[list[str]],
     validation = validate_configuration(definition, initial_grid)
     if not validation["valid"]:
         raise ValueError(validation["errors"])
-    current = [row.copy() for row in initial_grid]
-    history = [current] if config.retain_history else None
-    for _ in range(config.generations):
-        current = next_generation(current, definition)
-        if history is not None:
-            history.append(current)
-    return {"final_state": current, "history": history}
+    return run_steps(initial_grid, lambda current: next_generation(current, definition),
+                     config.generations, config.retain_history)

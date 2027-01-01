@@ -1,0 +1,207 @@
+{
+  "automaton": {
+    "ir_version": 1,
+    "name": "Langton's Ant",
+    "width": 11,
+    "height": 11,
+    "states": [
+      "WHITE",
+      "BLACK"
+    ],
+    "boundary": "toroidal",
+    "agents": [
+      {
+        "id": "ant-1",
+        "kind": "ant",
+        "row": 5,
+        "col": 5,
+        "direction": "N"
+      }
+    ],
+    "rules": [
+      {
+        "agent_kind": "ant",
+        "from": "WHITE",
+        "do": [
+          {
+            "kind": "move",
+            "turn": "right",
+            "step": 0
+          },
+          {
+            "kind": "set_state",
+            "to": "BLACK"
+          },
+          {
+            "kind": "move",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "agent_kind": "ant",
+        "from": "BLACK",
+        "do": [
+          {
+            "kind": "move",
+            "turn": "left",
+            "step": 0
+          },
+          {
+            "kind": "set_state",
+            "to": "WHITE"
+          },
+          {
+            "kind": "move",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  },
+  "initial_state": [
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ],
+    [
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE",
+      "WHITE"
+    ]
+  ]
+}

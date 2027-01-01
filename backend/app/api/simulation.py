@@ -6,15 +6,16 @@ from typing import Callable
 from fastapi import APIRouter, HTTPException
 from pydantic import Field
 
-from app.engine.dispatch import ExecutionState, ReferenceStrategy, run_state
+from app.engine.dispatch import ExecutionState, ReferenceStrategy, initial_state, run_state
 from app.engine.runner import ExperimentConfig, run_simulation
 from app.models.automaton import AutomatonDefinition
-from app.models.ir import IRDefinition, StrictModel
+from app.models.ir import IRDefinition, StrictModel, normalize_legacy
+from app.models.execution_state import Cell
 from app.validators.validation_service import validate_configuration
 
 AUTOMATA = Path(__file__).resolve().parents[2] / "automata"
 LEGACY_IDS = ("game_of_life", "brians_brain", "forest_fire", "cyclic_automaton", "crystal_growth")
-IR_IDS = ("rule_30", "sir_deterministic", "forest_fire_stochastic", "voter")
+IR_IDS = ("rule_30", "sir_deterministic", "forest_fire_stochastic", "voter", "sandpile", "diffusion", "langtons_ant")
 
 
 class Configuration(StrictModel):
@@ -28,6 +29,11 @@ class StateRequest(StrictModel):
     state: ExecutionState
     generations: int = Field(default=1, ge=1, le=10000)
     retain_history: bool = False
+
+
+class InitialRequest(StrictModel):
+    automaton: IRDefinition
+    initial_state: list[list[Cell]]
 
 
 def checked(config):
@@ -82,13 +88,28 @@ def create_router(validate_state: Callable[[IRDefinition, ExecutionState], None]
 
     @router.get("/v2/automata/{identifier}")
     def load_ir(identifier: str):
+        if identifier in LEGACY_IDS:
+            config = builtin(identifier)
+            return {"automaton": normalize_legacy(config.automaton).model_dump(by_alias=True),
+                    "initial_state": config.initial_state}
         if identifier not in IR_IDS:
             raise HTTPException(404, "Automaton not found.")
         return json.loads((AUTOMATA / "ir" / f"{identifier}.json").read_text(encoding="utf-8"))
 
     @router.get("/v2/automata")
     def catalog_ir():
-        return [{"id": key, "name": load_ir(key)["automaton"]["name"]} for key in IR_IDS]
+        return [{"id": key, "name": load_ir(key)["automaton"]["name"]} for key in (*LEGACY_IDS, *IR_IDS)]
+
+    @router.post("/v2/simulations/init")
+    def initialize(request: InitialRequest):
+        if validate_state is None:
+            raise HTTPException(503, "Full-state semantic validator adapter is pending integration with C.")
+        try:
+            state = initial_state(request.initial_state, request.automaton)
+            validate_state(request.automaton, state)
+            return state
+        except ValueError:
+            raise HTTPException(422, "Initial state validation failed.") from None
 
     def execute_state(request):
         if validate_state is None:

@@ -1,9 +1,11 @@
 """Proposed version-one IR. Legacy definitions retain their original wire format."""
 from __future__ import annotations
 
+import math
+
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, model_validator
 
 from app.models.automaton import AutomatonDefinition
 from app.models.rule import ComparisonOperator
@@ -22,8 +24,8 @@ class CountCond(StrictModel):
 
 class SelfCond(StrictModel):
     kind: Literal["self"] = "self"
-    op: Literal["==", "!="]
-    value: str
+    op: ComparisonOperator
+    value: str | int | float
 
 
 class PatternCell(StrictModel):
@@ -71,12 +73,82 @@ class SetState(StrictModel):
     to: str
 
 
+class NumericOp(StrictModel):
+    kind: Literal["numeric"] = "numeric"
+    target: Literal["self", "each_neighbor", "named_dir"] = "self"
+    op: Literal["add", "sub", "set", "avg", "redistribute"]
+    value: float = Field(allow_inf_nan=False)
+    direction: Literal["N", "E", "S", "W"] | None = None
+
+    @model_validator(mode="after")
+    def direction_required(self):
+        if (self.target == "named_dir") != (self.direction is not None):
+            raise ValueError("named_dir requires a direction, other targets omit it")
+        if self.op == "avg" and not 0 <= self.value <= 1:
+            raise ValueError("avg value is alpha in [0,1]")
+        if self.op == "redistribute" and (self.target != "self" or self.value < 0):
+            raise ValueError("redistribute requires self and nonnegative value")
+        return self
+
+
+class Move(StrictModel):
+    kind: Literal["move"] = "move"
+    turn: Literal["left", "right", "back", "none"] = "none"
+    step: int = Field(default=1, ge=0, le=100)
+    mode: Literal["forward"] = "forward"
+
+
+class Interact(StrictModel):
+    kind: Literal["interact"] = "interact"
+    with_kind: str = Field(alias="with")
+    effect: Literal["eat", "convert", "spawn", "die"]
+    params: dict[str, JsonValue] = Field(default_factory=dict)
+
+
+Action = Annotated[SetState | NumericOp | Move | Interact, Field(discriminator="kind")]
+
+
+class Agent(StrictModel):
+    id: str = Field(min_length=1)
+    kind: str = Field(min_length=1)
+    row: int = Field(ge=0)
+    col: int = Field(ge=0)
+    direction: Literal["N", "E", "S", "W"] = "N"
+    vars: dict[str, JsonValue] = Field(default_factory=dict)
+
+
+class NumericDomain(StrictModel):
+    type: Literal["integer", "float"]
+    minimum: float | None = Field(default=None, allow_inf_nan=False)
+    maximum: float | None = Field(default=None, allow_inf_nan=False)
+    clamp: bool = False
+
+    @model_validator(mode="after")
+    def valid_bounds(self):
+        if self.minimum is not None and self.maximum is not None and self.minimum > self.maximum:
+            raise ValueError("Numeric minimum exceeds maximum")
+        if self.type == "integer" and any(v is not None and not v.is_integer() for v in (self.minimum, self.maximum)):
+            raise ValueError("Integer domain requires integral bounds")
+        return self
+
+
+class Offset(StrictModel):
+    row: int = Field(ge=-20, le=20)
+    col: int = Field(ge=-20, le=20)
+
+
 class IRRule(StrictModel):
     from_state: str | None = Field(default=None, alias="from")
     when: Expression | None = None
-    actions: list[SetState] = Field(alias="do", min_length=1, max_length=100)
+    actions: list[Action] = Field(alias="do", min_length=1, max_length=100)
     probability: float = Field(default=1, gt=0, le=1, allow_inf_nan=False)
     priority: int = 0
+    agent_kind: str | None = None
+
+    @field_validator("when", mode="before")
+    @classmethod
+    def empty_condition(cls, value):
+        return None if value == [] or value == {} else value
 
 
 class RNGConfig(StrictModel):
@@ -91,12 +163,17 @@ class IRDefinition(StrictModel):
     states: list[str] = Field(min_length=2)
     topology: Literal["grid2d", "line1d"] = "grid2d"
     boundary: Literal["fixed", "toroidal"] = "fixed"
-    neighborhood: Literal["moore", "von_neumann"] = "moore"
+    neighborhood: Literal["moore", "von_neumann", "custom"] = "moore"
+    offsets: list[Offset] = Field(default_factory=list, max_length=1680)
     radius: int = Field(default=1, ge=1, le=20)
-    update_policy: Literal["synchronous", "async_scan", "async_random"] = "synchronous"
+    update_policy: Literal["synchronous", "async_scan", "async_random", "stable_iterate"] = "synchronous"
     pattern_padding: str | None = None
     default: Literal["keep"] = "keep"
     rng: RNGConfig | None = None
+    numeric_domain: NumericDomain | None = None
+    agents: list[Agent] = Field(default_factory=list, max_length=10000)
+    move_conflict: Literal["forbid", "priority", "random"] = "forbid"
+    max_iterations: int = Field(default=1000, ge=1, le=100000)
     rules: list[IRRule] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -107,7 +184,20 @@ class IRDefinition(StrictModel):
             raise ValueError("States must be unique nonempty strings")
         if self.pattern_padding is not None and self.pattern_padding not in self.states:
             raise ValueError("Pattern padding must be a declared state")
-        if (self.update_policy == "async_random" or any(rule.probability < 1 for rule in self.rules)) and self.rng is None:
+        offsets = [(offset.row, offset.col) for offset in self.offsets]
+        if len(set(offsets)) != len(offsets) or (0, 0) in offsets:
+            raise ValueError("Neighbor offsets must be unique and omit self")
+        if self.neighborhood != "custom" and offsets:
+            raise ValueError("Offsets require custom neighborhood")
+        if self.topology == "line1d" and any(row != 0 for row, col in offsets):
+            raise ValueError("1D offsets must have row zero")
+        if len({a.id for a in self.agents}) != len(self.agents):
+            raise ValueError("Agent IDs must be unique")
+        if len({(a.row, a.col) for a in self.agents}) != len(self.agents):
+            raise ValueError("Agents cannot overlap")
+        if any(a.row >= self.height or a.col >= self.width for a in self.agents):
+            raise ValueError("Agent position outside grid")
+        if (self.update_policy == "async_random" or self.move_conflict == "random" or any(rule.probability < 1 for rule in self.rules)) and self.rng is None:
             raise ValueError("Random execution requires rng.seed")
         def check(expr, depth=0):
             if depth > 16:
@@ -117,8 +207,11 @@ class IRDefinition(StrictModel):
                     check(child, depth + 1)
             if isinstance(expr, (CountCond, Quantifier)) and expr.state not in self.states:
                 raise ValueError("Undeclared condition state")
-            if isinstance(expr, SelfCond) and expr.value not in self.states:
-                raise ValueError("Undeclared self state")
+            if isinstance(expr, SelfCond):
+                if self.numeric_domain is None and (not isinstance(expr.value, str) or expr.value not in self.states):
+                    raise ValueError("Undeclared self state")
+                if self.numeric_domain is not None and (type(expr.value) not in (int, float) or not math.isfinite(expr.value)):
+                    raise ValueError("Numeric self condition requires finite numeric value")
             if isinstance(expr, PatternCond):
                 for cell in expr.cells:
                     if cell.value not in self.states or (self.topology == "line1d" and cell.row != 0):
@@ -126,7 +219,7 @@ class IRDefinition(StrictModel):
         for rule in self.rules:
             if rule.from_state is not None and rule.from_state not in self.states:
                 raise ValueError("Undeclared source state")
-            if any(action.to not in self.states for action in rule.actions):
+            if any(isinstance(action, SetState) and action.to not in self.states for action in rule.actions):
                 raise ValueError("Undeclared destination state")
             check(rule.when)
         return self
