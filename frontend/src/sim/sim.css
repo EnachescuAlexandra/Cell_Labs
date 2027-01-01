@@ -1,0 +1,8 @@
+.wp-b-simulation { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.wp-b-simulation h2, .wp-b-simulation .wp-b-grid { flex-basis: 100%; }
+.wp-b-grid { overflow: auto; }
+.wp-b-grid > div { display: flex; }
+.wp-b-grid button { min-width: 2rem; min-height: 2rem; padding: .25rem; }
+.wp-b-simulation label { display: flex; gap: .4rem; align-items: center; }
+.wp-b-simulation input[type=number] { width: 6rem; }
+.wp-b-simulation [role=alert] { flex-basis: 100%; }

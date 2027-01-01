@@ -1,0 +1,734 @@
+{
+  "automaton": {
+    "ir_version": 1,
+    "name": "Voter deterministic majority",
+    "width": 3,
+    "height": 2,
+    "states": [
+      "A",
+      "B"
+    ],
+    "rules": [
+      {
+        "from": "A",
+        "when": {
+          "kind": "or",
+          "args": [
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 1
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 2
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 2
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 6
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 6
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 6
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 7
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 7
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 8
+                },
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "B"
+          }
+        ]
+      },
+      {
+        "from": "B",
+        "when": {
+          "kind": "or",
+          "args": [
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 1
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 2
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 2
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 3
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 4
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 5
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 6
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 6
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 6
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 7
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 7
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "kind": "and",
+              "args": [
+                {
+                  "kind": "count",
+                  "state": "A",
+                  "op": "==",
+                  "value": 8
+                },
+                {
+                  "kind": "count",
+                  "state": "B",
+                  "op": "==",
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "A"
+          }
+        ]
+      }
+    ]
+  },
+  "initial_state": [
+    [
+      "A",
+      "B",
+      "B"
+    ],
+    [
+      "A",
+      "A",
+      "B"
+    ]
+  ]
+}

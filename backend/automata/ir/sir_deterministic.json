@@ -1,0 +1,52 @@
+{
+  "automaton": {
+    "ir_version": 1,
+    "name": "SIR deterministic",
+    "width": 3,
+    "height": 2,
+    "states": [
+      "S",
+      "I",
+      "R"
+    ],
+    "rules": [
+      {
+        "from": "S",
+        "when": {
+          "kind": "count",
+          "state": "I",
+          "op": ">=",
+          "value": 1
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "I"
+          }
+        ]
+      },
+      {
+        "from": "I",
+        "when": null,
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "R"
+          }
+        ]
+      }
+    ]
+  },
+  "initial_state": [
+    [
+      "S",
+      "I",
+      "S"
+    ],
+    [
+      "S",
+      "S",
+      "R"
+    ]
+  ]
+}

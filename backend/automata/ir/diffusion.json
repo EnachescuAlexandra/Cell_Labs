@@ -1,0 +1,62 @@
+{
+  "automaton": {
+    "ir_version": 1,
+    "name": "Diffusion",
+    "width": 5,
+    "height": 5,
+    "states": [],
+    "neighborhood": "von_neumann",
+    "numeric_domain": {
+      "type": "float",
+      "minimum": 0
+    },
+    "rules": [
+      {
+        "do": [
+          {
+            "kind": "numeric",
+            "op": "avg",
+            "value": 0.25
+          }
+        ]
+      }
+    ]
+  },
+  "initial_state": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

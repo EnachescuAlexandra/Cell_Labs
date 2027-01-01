@@ -1,0 +1,266 @@
+{
+  "automaton": {
+    "ir_version": 1,
+    "name": "Rule 30",
+    "width": 21,
+    "height": 1,
+    "states": [
+      "0",
+      "1"
+    ],
+    "topology": "line1d",
+    "neighborhood": "von_neumann",
+    "pattern_padding": "0",
+    "rules": [
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "0"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "0"
+          }
+        ]
+      },
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "1"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "1"
+          }
+        ]
+      },
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "0"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "1"
+          }
+        ]
+      },
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "1"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "1"
+          }
+        ]
+      },
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "0"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "1"
+          }
+        ]
+      },
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "0"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "1"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "0"
+          }
+        ]
+      },
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "0"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "0"
+          }
+        ]
+      },
+      {
+        "when": {
+          "kind": "pattern",
+          "cells": [
+            {
+              "row": 0,
+              "col": -1,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 0,
+              "value": "1"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "value": "1"
+            }
+          ]
+        },
+        "do": [
+          {
+            "kind": "set_state",
+            "to": "0"
+          }
+        ]
+      }
+    ]
+  },
+  "initial_state": [
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  ]
+}
